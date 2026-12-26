@@ -1,0 +1,297 @@
+/* Enhalation | Library home: the ground, covers and titles, nothing else
+   :is(.window, #en) has the weight of an id: it wins over Steam's rules without !important */
+
+@container style(--nk-look: enhalation) and style(--en: on) {
+	:is(.MillenniumWindow_MainSteamWindow, #en) {
+		& ._3Sb2o_mQ30IDRh0C72QUUu, /* LibraryHome */
+		& ._2Nq6ov7A1hGcHXVOXNt_OE > div:has(._3Sb2o_mQ30IDRh0C72QUUu), /* AppDetailsMain, the panel around the home */
+		& ._17uEBe5Ri8TMsnfELvs8-N /* UpdatesContainer: What's New */ {
+			background: none;
+		}
+		& :is(._1MYMREA5xYFsdsMnorH64r, ._1PhK8scyztOxjJwWUpkiLJ) /* Rule, of a section and of a shelf */ {
+			background: none;
+		}
+
+		/* Titles. A shelf's title is a dropdown: text on the page, a pill on hover */
+		& ._2hfibYuzyMOQ0sj2egsHh0 /* Name: What's New */ {
+			--en-font: var(--en-font-display);
+			font-size: 22px;
+			font-weight: 700;
+			letter-spacing: -.02em;
+			line-height: 28px;
+			color: var(--en-ink);
+		}
+		& ._1YdRdM9TZ_3Xolwv9aVEv- .DialogDropDown /* CollectionDropDown */ {
+			width: calc(100% + 16px);
+			height: 30px;
+			margin-inline: -8px;
+			padding: 0 8px;
+			border-radius: var(--en-r-sm);
+			background: transparent;
+			box-shadow: none;
+		}
+		& ._1YdRdM9TZ_3Xolwv9aVEv- .DialogDropDown:is(:hover, .Active, [aria-expanded="true"]) {
+			background: var(--en-hover);
+		}
+		& ._1YdRdM9TZ_3Xolwv9aVEv- .DialogDropDown_CurrentDisplay {
+			--en-font: var(--en-font-display);
+			display: flex;
+			align-items: baseline;
+			font-size: 22px;
+			font-weight: 700;
+			letter-spacing: -.02em;
+			line-height: 30px;
+			color: var(--en-ink);
+		}
+		& ._2qm05e8tWSAb-_fAHytQCP /* CountDisplay */ {
+			--en-font: "Geist", "Motiva Sans", Arial, sans-serif;
+			margin-inline-start: 8px;
+			font-size: 13px;
+			font-weight: 400;
+			letter-spacing: 0;
+			color: var(--en-ink-muted);
+		}
+		& ._23SnllqT_AqZ1C_QHcNQ4Z /* ShowcaseHeader */ {
+			align-items: center;
+			min-height: 32px;
+			margin-bottom: 4px;
+		}
+		& ._1ljKTq3H58WbDZGNPfM0TY /* SortingDropDownLabel */ {
+			font-size: 13px;
+			font-weight: 400;
+			text-transform: none;
+			color: var(--en-ink-muted);
+		}
+		& ._1tBzypb5E2AwNuBuVns9Hl .DialogDropDown /* SortingDropDown */ {
+			height: 26px;
+			padding-inline: 10px;
+			border-radius: var(--en-r-sm);
+			box-shadow: var(--en-clay-sm);
+		}
+		& ._1tBzypb5E2AwNuBuVns9Hl .DialogDropDown > div {
+			height: 26px;
+			line-height: 26px;
+			background: none;
+		}
+		& :is(._1ANYFgwMyPpwJjIndAdGSr, ._2rlKqvybYupc-uk64cdQ8D) /* AddedDate, EventTime */ {
+			font-size: 12px;
+			font-weight: 400;
+			color: var(--en-ink-muted);
+		}
+		& ._2aw5aUUo3lrK6wxJb4_ms5 /* AddShowcase */ {
+			border-radius: var(--en-r-sm);
+			color: var(--en-ink-muted);
+		}
+		& ._2aw5aUUo3lrK6wxJb4_ms5:hover {
+			color: var(--en-ink);
+		}
+
+		/* Covers */
+		& .WYgDg9NyCcMIVuMyZ_NBC /* LibraryItemBox */ {
+			border-color: transparent;
+			border-radius: 11px;
+			box-shadow: 0 8px 18px -8px #08080db3;
+			filter: none;
+			transition: transform .32s var(--en-out), box-shadow .32s var(--en-out);
+		}
+		& .WYgDg9NyCcMIVuMyZ_NBC > ._1R9r2OBCxAmtuUVrgBEUBw /* its picture */ {
+			overflow: hidden;
+			border-radius: inherit;
+			background-color: var(--en-solid);
+		}
+		& .WYgDg9NyCcMIVuMyZ_NBC ._24_AuLm54JVe1Zc0AApCDR /* Image */ {
+			filter: none;
+		}
+		& .WYgDg9NyCcMIVuMyZ_NBC :is(._2BOmkMg4r689AAjdLObYs2, ._2GRcKrPZsMSF6glMPRMZei) /* overlay */ {
+			border-radius: inherit;
+		}
+		& ._54PuCatl_tYG836TOs4Mv .WYgDg9NyCcMIVuMyZ_NBC:is(:hover, ._2YsY_x7hLyKlUqjX9bhn0R) /* HoversEnabled, ShowAsHovered */ {
+			box-shadow: 0 16px 28px -10px #08080de6;
+			filter: none;
+			transform: translateY(-4px);
+		}
+		& .MyNb5dG3FsBnKdp8j_ntk /* LibraryItemBoxShine */ {
+			display: none;
+		}
+		/* The game played last: its times on a quiet panel, Play is this page's one lamp */
+		& ._2d1hSvdpY5L2-GN1EnUb9Z /* RecentGameFooter */ {
+			border-radius: 0 0 11px 11px;
+			background: var(--en-solid);
+		}
+		& .RhmvOTLHkomDhCTDX9hLA /* FooterBlurImageContainer */ {
+			display: none;
+		}
+		& ._2d1hSvdpY5L2-GN1EnUb9Z ._3bkuozxKIatrWG3aeisthc /* PlaytimeDetails */ {
+			text-transform: none;
+			color: var(--en-ink-muted);
+		}
+		& ._2d1hSvdpY5L2-GN1EnUb9Z ._2zIRlEsAfHhI-_3bZ3X60z /* Header */ {
+			font-weight: 600;
+			color: var(--en-ink);
+		}
+		& ._3AjoLnMNKxYmNTGTJCLfgs /* LibraryItemActionButton */ {
+			border: none;
+			border-radius: var(--en-r-md);
+			background: var(--en-solid);
+			box-shadow: var(--en-lit-rim), 0 6px 14px -4px #08080dcc;
+		}
+		& ._3AjoLnMNKxYmNTGTJCLfgs::after {
+			display: none;
+		}
+		& ._3AjoLnMNKxYmNTGTJCLfgs svg {
+			fill: var(--en-ink);
+			color: var(--en-ink);
+		}
+		& ._3AjoLnMNKxYmNTGTJCLfgs._3VOR2AeYATx3qSE0I-Pm-5._1_Bo2Ied5s2Od4YKYTOsau:not(._1aml4h4CSJbtrNbX4brUYs) /* Landscape Play, not Disabled */ {
+			background: url("Grain.png"), var(--en-core);
+			box-shadow: var(--en-halo-glow);
+		}
+		& ._3AjoLnMNKxYmNTGTJCLfgs._3VOR2AeYATx3qSE0I-Pm-5._1_Bo2Ied5s2Od4YKYTOsau:not(._1aml4h4CSJbtrNbX4brUYs) svg {
+			fill: var(--en-on-accent);
+		}
+
+		/* What's New */
+		& .SPz0ipLqfF1oAO7tdrkdY, /* PartnerEventRowCapsule_MainImageContainer */
+		& .B-vCdL38RiJlhfSRgZv78 ._3Rb_j3lgHaVVIud4Gla7_m /* EventSummaryContainer */ {
+			border-radius: var(--en-r-md);
+		}
+		& .B-vCdL38RiJlhfSRgZv78._278jFDApipeB4kFsi44_F5:hover {
+			--news-row-image-transform: none;
+			--news-row-image-filter: none;
+			--news-row-summary-bg: #11111be0;
+			--news-row-summary-text-color: #cdd6f4;
+			--news-row-summary-type-color: var(--en-accent-ink);
+		}
+		& ._3XsLynGyI82XQfWQ8FBuOT /* EventSummaryText */ {
+			font-weight: 400;
+		}
+		& .DVBcpUzJ0x6kaRMfug0OJ.DVBcpUzJ0x6kaRMfug0OJ /* PartnerEventRowCapsule_TextTitle */ {
+			margin-top: 4px;
+			font-size: 14px;
+			font-weight: 560;
+			color: var(--en-ink);
+		}
+		& ._3OSZu24hLN7YKjqGi7I2Xp /* EventTimeSpan */ {
+			inset-inline-end: 8px;
+			bottom: 8px;
+			padding: 2px 8px;
+			border-radius: 7px;
+			background: var(--en-ground-deep);
+			color: var(--en-accent-ink);
+		}
+		& ._3_xMyCJAh_Dv99KgZ54P3j /* GameIconAndName */ {
+			border-radius: 7px;
+			background: transparent;
+		}
+		& ._3_xMyCJAh_Dv99KgZ54P3j:hover {
+			background: var(--en-hover);
+		}
+		& ._3_xMyCJAh_Dv99KgZ54P3j ._3tdftHFf8tvdJW34S-KwjR /* GameIcon */ {
+			border-radius: 6px;
+		}
+		& ._3_xMyCJAh_Dv99KgZ54P3j span {
+			font-weight: 400;
+			color: var(--en-ink-muted);
+		}
+
+		/* Arrows */
+		& :is(._14b-hQsLwSwYcELtknxCUX, ._3IIEUTw03Vm3Mk54jlnUaT, ._3uMa3icVa3JTCGQKPeUikO, ._2kWWyBO7w_F76NB8sBw86c, ._3sz4Ldugm_cV_JaHOErVR8) /* PageLeft and PageRight of the news and of a shelf, Collapser */ {
+			box-sizing: border-box;
+			display: grid;
+			place-items: center;
+			width: 26px;
+			height: 26px;
+			border-radius: var(--en-r-sm);
+			background: var(--en-clay);
+			box-shadow: var(--en-clay-sm);
+			opacity: 1;
+		}
+		& :is(._14b-hQsLwSwYcELtknxCUX, ._3IIEUTw03Vm3Mk54jlnUaT, ._3uMa3icVa3JTCGQKPeUikO, ._2kWWyBO7w_F76NB8sBw86c, ._3sz4Ldugm_cV_JaHOErVR8):active {
+			box-shadow: var(--en-clay-pressed);
+		}
+		& :is(._14b-hQsLwSwYcELtknxCUX, ._3IIEUTw03Vm3Mk54jlnUaT, ._3uMa3icVa3JTCGQKPeUikO, ._2kWWyBO7w_F76NB8sBw86c, ._3sz4Ldugm_cV_JaHOErVR8) > svg {
+			width: 12px;
+			height: 12px;
+		}
+		& :is(._16nHYucq6xgfe67DrVWLCI, ._1MNhU5EYdeegJRmQ51prWb) /* Disabled */ {
+			background: transparent;
+			box-shadow: none;
+		}
+		& :is(._16nHYucq6xgfe67DrVWLCI, ._1MNhU5EYdeegJRmQ51prWb) > svg {
+			opacity: .4;
+		}
+		& ._7KUZpami6A8IsaXHbKg6Q /* ArrowWrapper, the wide ones at the sides */ {
+			top: calc(50% - 17px);
+			bottom: auto;
+			width: 34px;
+			height: 34px;
+			border-radius: 10px;
+			background: var(--en-clay);
+			box-shadow: var(--en-clay-sm);
+		}
+
+		/* The card beside a cover */
+		& ._2sGn0cBsD44TjnUIh-lx9d /* AppPortraitHover */ {
+			border-radius: var(--en-r-lg);
+			background: var(--en-glass);
+			backdrop-filter: var(--en-glass-blur);
+			box-shadow: var(--en-glass-float), var(--en-lit-rim);
+			color: var(--en-ink);
+		}
+		& ._2sGn0cBsD44TjnUIh-lx9d .Yts2cS2BIbHJoh5UorpDq /* CapsuleBackgroundContainer */ {
+			display: none;
+		}
+		& ._2sGn0cBsD44TjnUIh-lx9d ._1Kdi2PBxcdQwDpa-48hrf2 /* AppTitle */ {
+			font-weight: 600;
+			color: var(--en-ink);
+			text-shadow: none;
+		}
+		& ._2sGn0cBsD44TjnUIh-lx9d .My_SveQxVY_oRxfkK5mqN /* AppStatus */ {
+			text-transform: none;
+			color: var(--en-ink-muted);
+		}
+		& ._2sGn0cBsD44TjnUIh-lx9d ._3_0Qbu8IAsqsv_6W5AxRhe /* FriendsContainer */ {
+			background: transparent;
+		}
+		& ._2sGn0cBsD44TjnUIh-lx9d ._1KHOCigl8AaK2eHxQqPMlc /* DownloadStatus */ {
+			border-radius: 12px;
+			background: var(--en-film);
+		}
+		& ._2sGn0cBsD44TjnUIh-lx9d :is(._2HOH927_SBdi8J559aStH6, ._3ddJwYxqm61xYwptGOh8Me, ._3eZ2geN87clv6TGPMJI0qs) /* download and update lines */ {
+			color: var(--en-accent-ink);
+		}
+		& ._158pN0u30Fddq7XVASpxEe /* GameUpdatedCircle */ {
+			background: var(--en-accent);
+			box-shadow: none;
+		}
+
+		/* Game list */
+		& ._3pSPluBgf0NeR1kkCLWMhR:not(._30KGSfPjPskFlnrSxBfkiK) /* Bar: Home, not the CollectionButton */ {
+			border-radius: 10px;
+			background: var(--en-film);
+			color: var(--en-ink);
+		}
+		& ._3pSPluBgf0NeR1kkCLWMhR:not(._30KGSfPjPskFlnrSxBfkiK):hover {
+			background: var(--en-film-strong);
+		}
+		& ._2tyaVs9BpqcW068aaOrO56 /* CollectionIconBox */ {
+			border-radius: 2.5px;
+			background: var(--en-ink-muted);
+		}
+		& ._2-O4ZG0KrnSrzISHBKctFQ /* Container */ {
+			color: var(--en-ink-soft);
+		}
+		& ._2-O4ZG0KrnSrzISHBKctFQ._2ws8DONH9fxQjPXEmRpujE /* Installed */ {
+			color: var(--en-ink);
+		}
+		& ._2-O4ZG0KrnSrzISHBKctFQ._5YTBr7WwIfzVU_3nUtAph /* Uninstalled */ {
+			color: var(--en-ink-muted);
+		}
+		& ._2-O4ZG0KrnSrzISHBKctFQ._1LVQp3h_vGOZ8TuDUEge0k /* Updating */ {
+			color: var(--en-accent-ink);
+		}
+		& ._2-O4ZG0KrnSrzISHBKctFQ._10GdoB3tQXXGFToQ3yY_SK /* Running */ {
+			color: var(--en-green);
+		}
+	}
+}
