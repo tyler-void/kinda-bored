@@ -1,0 +1,112 @@
+/* Enhalation | Lists: flat rows, a soft pill on hover, the open row is film with an accent mark
+   Upstream paints rows with its variables and !important: here the variables change on the row */
+
+@container style(--nk-look: enhalation) and style(--en: on) {
+	/* Friends: no box around a game, none around a friend */
+	.friendlistListContainer:not(.rcp-list) .friendGroup.gameGroup,
+	.friendlistListContainer:not(.rcp-list) .friend,
+	.rcp-list .rcp-row,
+	.FriendsListChatSection .ChatRoomListGroupItem_header {
+		--button-background: transparent;
+		--button-hover-background: var(--en-hover);
+		--status-offline-tint: var(--en-hover);
+		--status-online-tint: var(--en-hover);
+		--status-afk-tint: var(--en-hover);
+		--status-playing-tint: var(--en-hover);
+		--status-playing-afk-tint: var(--en-hover);
+		transition: background-color .2s var(--en-out);
+	}
+	.friendlistListContainer .friendGroup:is(.onlineFriends, .offlineFriends) {
+		background-image: none;
+	}
+	/* Quick access tiles and their hover, the account button */
+	.quickAccessFriends,
+	.currentUserContainer,
+	._3yD46y5pd3zOGR7CzKs0mC {
+		--status-offline-tint: var(--en-hover);
+		--status-online-tint: var(--en-hover);
+		--status-afk-tint: var(--en-hover);
+		--status-playing-tint: var(--en-hover);
+		--status-playing-afk-tint: var(--en-hover);
+	}
+	.quickAccessFriends > .nk-qa-empty-cell {
+		background: var(--en-film);
+	}
+	/* Away is 60% of the status colour: enough for a dot, too little for a name (3.7:1) */
+	.friendlistListContainer .friend.awayOrSnooze:not(.ingame) .playerName,
+	.rcp-list .rcp-row.awayOrSnooze:not(.ingame) .rcp-name,
+	.currentUserContainer .awayOrSnooze:not(.ingame) .nOdcT-MoOaXGePXLyPe0H,
+	._3yD46y5pd3zOGR7CzKs0mC.awayOrSnooze:not(.ingame) .nOdcT-MoOaXGePXLyPe0H {
+		color: color-mix(in srgb, #89b4fa 76%, #1e1e2e) !important;
+	}
+	/* The line under a name: ink, not the status colour thinned out */
+	.friendlistListContainer .friend :is(.richPresenceLabel, .gameName, .richPresenceContainer) {
+		color: var(--en-ink-muted) !important;
+	}
+	/* The chat that is open */
+	.rcp-list .rcp-row-wrapper.nk-chat-open .rcp-row,
+	.FriendsListChatSection .ChatRoomListGroupItem.nk-chat-open > .ChatRoomListGroupItem_header {
+		--SystemAccentColor-Transparent: var(--en-film);
+		position: relative;
+	}
+	.rcp-list .rcp-row-wrapper.nk-chat-open .rcp-row::before,
+	.FriendsListChatSection .ChatRoomListGroupItem.nk-chat-open > .ChatRoomListGroupItem_header::before {
+		content: "";
+		position: absolute;
+		inset-block: 14px;
+		inset-inline-start: 0;
+		width: 3px;
+		border-radius: 3px;
+		background: var(--en-accent);
+	}
+	/* Group chats under the friends */
+	.friendsListSectionTitle.chatSectionTitle,
+	.FriendsListChatSection .chatRoomListContainer {
+		background: transparent;
+	}
+	.friendsListSectionTitle.chatSectionTitle .groupChatSectionTitle {
+		color: var(--en-ink-muted);
+	}
+
+	/* Game list */
+	._2-O4ZG0KrnSrzISHBKctFQ /* Container of a row */ {
+		border-radius: var(--en-r-sm);
+		border-color: transparent;
+		background: transparent;
+		box-shadow: none;
+	}
+	._2-O4ZG0KrnSrzISHBKctFQ:hover {
+		background: var(--en-hover);
+	}
+	._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9, /* Selected */
+	._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9:hover {
+		position: relative;
+		background: var(--en-film);
+		box-shadow: none;
+	}
+	._2-O4ZG0KrnSrzISHBKctFQ._2-O4ZG0KrnSrzISHBKctFQ:is(._3cMVyOc-9F9Jvp3uKF7_xj, ._3km84Vscc0uS91f0RN_30C):not(._1UBpAXP408Ez_L_mXhW5Q9) /* HoverOverlay, HasContextMenuOpen */ {
+		background: var(--en-hover);
+	}
+	._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9::before {
+		content: "";
+		position: absolute;
+		inset-block: 5px;
+		inset-inline-start: 0;
+		width: 3px;
+		border-radius: 3px;
+		background: var(--en-accent);
+	}
+	._2sYIghGVXJr6tsQVvcryy8 /* Container of a section title */ {
+		background: transparent;
+		border-color: transparent;
+	}
+	._2sYIghGVXJr6tsQVvcryy8 ._2mZ8LlvoUiyeEUtIWuTri /* SectionName */ {
+		color: var(--en-ink-soft);
+	}
+	._2sYIghGVXJr6tsQVvcryy8 ._29uten9Yy8q-n7woDEOXVF /* SectionCount */ {
+		color: var(--en-ink-muted);
+	}
+	._1PxXcZNpN0cCxbnjEoTdYT /* SectionRule */ {
+		display: none;
+	}
+}
