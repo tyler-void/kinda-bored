@@ -62,12 +62,13 @@
   const NOT_A_GAME = [87, 8013] // Utilities, Software
   const STARTED = 30 // minutes played, less is only a look
 
-  // The index is the length: QUICK, RUN, EVENING, LONG. upTo: minutes of one sitting
+  // The index is the length: QUICK, RUN, EVENING, LONG. from, upTo: minutes of one sitting. line: the headline, its
+  // last word in the serif
   const TIMES = [
-    { id: "quick", name: "Quick rounds", time: "5\u201315 min", upTo: 15, hint: "A few rounds, songs or races, and you can stop after any of them." },
-    { id: "run", name: "One run", time: "20\u201340 min", upTo: 40, hint: "One run or match from start to end." },
-    { id: "evening", name: "An evening", time: "45\u201390 min", upTo: 90, hint: "A level, a chapter or a few missions." },
-    { id: "long", name: "Long session", time: "2 h or more", upTo: Infinity, hint: "Worlds to get lost in. Best with a free evening." },
+    { id: "quick", name: "Quick rounds", time: "5\u201315 min", from: 5, upTo: 15, line: ["Just a few", "rounds"] },
+    { id: "run", name: "One run", time: "20\u201340 min", from: 20, upTo: 40, line: ["One good", "run"] },
+    { id: "evening", name: "An evening", time: "45\u201390 min", from: 45, upTo: 90, line: ["You have an", "evening"] },
+    { id: "long", name: "Long session", time: "2 h or more", from: 120, upTo: Infinity, line: ["Get lost for a", "while"] },
   ]
   const GENRES = {
     action: "Action", arcade: "Arcade", fps: "Shooter", horror: "Horror", narrative: "Story", openworld: "Open world", party: "Party", platformer: "Platformer",
@@ -133,10 +134,12 @@
     return urls.map(url => (url.startsWith("/") ? `https://steamloopback.host${url}` : url))
   }
 
-  function openGame(id) {
-    const api = [window, shared].map(win => { try { return win?.SteamClient?.URL } catch { return null } }).find(url => url?.ExecuteSteamURL)
-    api?.ExecuteSteamURL(`steam://nav/games/details/${id}`)
+  function steam(url) {
+    const api = [window, shared].map(win => { try { return win?.SteamClient?.URL } catch { return null } }).find(found => found?.ExecuteSteamURL)
+    api?.ExecuteSteamURL(url)
   }
+  const openGame = id => steam(`steam://nav/games/details/${id}`)
+  const playGame = id => steam(`steam://rungameid/${id}`)
 
 
   // Page
@@ -156,18 +159,28 @@
 
   const detail = game => [game.sitting && `${game.sitting} min`, game.played ? `${duration(game.played)} played` : "Not played yet"].filter(Boolean).join(" \u00b7 ")
 
-  function card(game, role) {
-    const el = make("button", "nk-picker-card")
-    el.type = "button"
-    el.title = [
-      game.name,
-      detail(game),
-      [GENRES[game.genre], ENERGIES[game.energy]].filter(Boolean).join(", "),
-      game.review ? `Reviews: ${game.review}% positive` : "",
-    ].filter(Boolean).join("\n")
+  // A label that rolls over to its copy on hover
+  function rolling(text) {
+    const label = make("span", "nk-picker-roll")
+    label.append(make("span"))
+    write(label, text)
+    return label
+  }
+  function write(label, text) {
+    label.firstChild.textContent = label.firstChild.dataset.text = text
+  }
 
-    const cover = make("span", "nk-picker-cover")
-    cover.append(make("span", "nk-picker-cover-name", game.name))
+  function action(className, text, onClick) {
+    const button = make("button", className)
+    button.type = "button"
+    button.append(rolling(text))
+    button.addEventListener("click", onClick)
+    return button
+  }
+
+  function cover(game) {
+    const el = make("span", "nk-picker-cover")
+    el.append(make("span", "nk-picker-cover-name", game.name))
     const urls = coverUrls(game.app)
     if (urls.length) {
       const image = make("img")
@@ -175,44 +188,178 @@
       image.alt = ""
       image.addEventListener("error", () => { if (urls.length) image.src = urls.shift(); else image.remove() })
       image.src = urls.shift()
-      cover.append(image)
+      el.append(image)
     }
-    if (game.installed) cover.append(make("span", "nk-picker-installed", "Installed"))
+    return el
+  }
 
-    if (role) el.append(make("span", "nk-picker-role", role))
-    el.append(cover, make("span", "nk-picker-name", game.name), make("span", "nk-picker-detail", detail(game)))
+  const about = game => [
+    game.name,
+    detail(game),
+    [GENRES[game.genre], ENERGIES[game.energy]].filter(Boolean).join(", "),
+    game.review ? `Reviews: ${game.review}% positive` : "",
+  ].filter(Boolean).join("\n")
+
+  // A game in the whole list
+  function listed(game) {
+    const el = make("button", "nk-picker-listed")
+    el.type = "button"
+    el.title = about(game)
+    el.append(cover(game), make("span", "nk-picker-name", game.name), make("span", "nk-picker-detail", detail(game)))
     el.addEventListener("click", () => openGame(game.id))
     return el
+  }
+
+  // A dealt game: the cover, and a glass panel over its edge
+  function card(game, role) {
+    const el = make("article", "nk-picker-card")
+    el.title = about(game)
+    const open = make("button", "nk-picker-open")
+    open.type = "button"
+    open.setAttribute("aria-label", `${game.name}: open its page`)
+    open.addEventListener("click", () => openGame(game.id))
+    open.append(cover(game))
+
+    const minutes = make("p", "nk-picker-minutes")
+    minutes.append(make("b", "", String(game.sitting ?? TIMES[game.length].from)), make("span", "", "min or more"))
+    const panel = make("div", "nk-picker-panel")
+    panel.append(
+      make("span", "nk-picker-role", role),
+      make("span", "nk-picker-name", game.name),
+      minutes,
+      make("span", "nk-picker-played", game.played ? `${duration(game.played)} played` : "Not played yet"),
+      game.installed ? action("nk-picker-go", "Play", () => playGame(game.id)) : action("nk-picker-go", "Install", () => openGame(game.id)),
+    )
+    el.append(open, panel)
+    for (const event of ["pointerenter", "focusin"]) el.addEventListener(event, () => light(el))
+    el.addEventListener("pointermove", event => {
+      const box = panel.getBoundingClientRect()
+      panel.style.setProperty("--pk-x", `${event.clientX - box.left}px`)
+      panel.style.setProperty("--pk-y", `${event.clientY - box.top}px`)
+    })
+    return el
+  }
+
+  // One card of the hand is lit, its button is the one lamp of the page
+  function light(el) {
+    for (const other of el.parentElement?.children || []) other.toggleAttribute("data-lit", other === el)
   }
 
   const chosen = () => Math.max(0, TIMES.findIndex(time => time.id === localStorage.getItem(TIME_KEY)))
   const chosenIn = (key, list) => { const id = localStorage.getItem(key); return id in list ? id : "" }
   const installedOnly = () => localStorage.getItem(INSTALLED_KEY) === "1"
 
-  function chip(name, pressed, onClick) {
-    const button = make("button", "nk-picker-criterion", name)
-    button.type = "button"
-    button.setAttribute("aria-pressed", String(pressed))
-    button.addEventListener("click", onClick)
-    return button
+  // Arrow keys, Home and End in a row or grid of options
+  function step(event, options, columns = 1) {
+    const now = options.indexOf(document.activeElement), last = options.length - 1
+    const to = { ArrowRight: now + 1, ArrowLeft: now - 1, ArrowDown: now + columns, ArrowUp: now - columns, Home: 0, End: last }[event.key]
+    if (to === undefined) return null
+    event.preventDefault()
+    const next = options[Math.min(last, Math.max(0, to))]
+    next.focus()
+    return next
   }
 
-  // One row of optional choices, "Any" first. Only what the games at hand have
-  function choices(page, label, key, list, games, field) {
-    const now = chosenIn(key, list)
-    const ids = Object.keys(list).filter(id => id === now || games.some(game => game[field] === id))
-    const row = make("div", "nk-picker-choices")
-    row.setAttribute("role", "group")
-    row.setAttribute("aria-label", label)
-    row.append(make("span", "nk-picker-label", label))
-    for (const id of ["", ...ids]) {
-      row.append(chip(id ? list[id] : "Any", id === now, () => { localStorage.setItem(key, id); fill(page) }))
+  function segmented(page) {
+    const el = make("div", "nk-picker-times")
+    el.setAttribute("role", "radiogroup")
+    el.setAttribute("aria-label", "How long you have")
+    el.append(make("span", "nk-picker-thumb"))
+    const options = TIMES.map(time => {
+      const option = action("nk-picker-criterion", time.name, () => { localStorage.setItem(TIME_KEY, time.id); fill(page) })
+      option.setAttribute("role", "radio")
+      return option
+    })
+    el.append(...options)
+    el.addEventListener("keydown", event => step(event, options)?.click())
+    el.update = () => {
+      el.style.setProperty("--at", chosen())
+      options.forEach((option, index) => {
+        option.setAttribute("aria-checked", String(index === chosen()))
+        option.tabIndex = index === chosen() ? 0 : -1
+      })
     }
-    return row
+    return el
+  }
+
+  // A menu with "Any" first and only what the games at hand have. It floats: nothing below moves
+  function dropdown(page, label, key, list, field, columns) {
+    const el = make("div", "nk-picker-dropdown")
+    const trigger = make("button", "nk-picker-trigger")
+    const value = make("span", "nk-picker-value")
+    trigger.type = "button"
+    trigger.setAttribute("aria-haspopup", "listbox")
+    trigger.setAttribute("aria-expanded", "false")
+    trigger.append(make("span", "nk-picker-label", label), value)
+    el.append(trigger)
+    let menu = null
+
+    function close(refocus) {
+      if (!menu) return
+      const old = menu
+      menu = null
+      trigger.setAttribute("aria-expanded", "false")
+      document.removeEventListener("pointerdown", outside, true)
+      old.inert = true
+      old.classList.add("nk-picker-leaving")
+      setTimeout(() => old.remove(), LEAVE)
+      if (refocus) trigger.focus()
+    }
+    const outside = event => { if (!el.contains(event.target)) close(false) }
+
+    function open() {
+      const now = chosenIn(key, list), games = fitting()
+      const ids = ["", ...Object.keys(list).filter(id => id === now || games.some(game => game[field] === id))]
+      menu = make("div", "nk-picker-menu")
+      menu.setAttribute("role", "listbox")
+      menu.setAttribute("aria-label", label)
+      menu.style.setProperty("--columns", columns)
+      const pill = make("span", "nk-picker-pill")
+      const options = ids.map(id => {
+        const option = make("button", "nk-picker-option", id ? list[id] : "Any")
+        option.type = "button"
+        option.tabIndex = -1
+        option.setAttribute("role", "option")
+        option.setAttribute("aria-selected", String(id === now))
+        option.addEventListener("click", () => { localStorage.setItem(key, id); close(true); fill(page) })
+        const glide = () => {
+          pill.style.width = `${option.offsetWidth}px`
+          pill.style.height = `${option.offsetHeight}px`
+          pill.style.transform = `translate(${option.offsetLeft}px, ${option.offsetTop}px)`
+          pill.style.opacity = 1
+        }
+        option.addEventListener("pointerenter", glide)
+        option.addEventListener("focus", glide)
+        return option
+      })
+      menu.append(pill, ...options)
+      menu.addEventListener("keydown", event => {
+        if (event.key === "Escape") { event.stopPropagation(); close(true) } else if (event.key === "Tab") close(true)
+        else step(event, options, columns)
+      })
+      el.append(menu)
+      trigger.setAttribute("aria-expanded", "true")
+      document.addEventListener("pointerdown", outside, true)
+      options[Math.max(0, ids.indexOf(now))].focus({ preventScroll: true })
+    }
+    trigger.addEventListener("click", () => (menu ? close(true) : open()))
+    trigger.addEventListener("keydown", event => { if (event.key === "ArrowDown" && !menu) { event.preventDefault(); open() } })
+    el.update = () => { value.textContent = list[chosenIn(key, list)] || "Any" }
+    return el
+  }
+
+  function installedSwitch(page) {
+    const el = make("button", "nk-picker-filter")
+    el.type = "button"
+    el.setAttribute("role", "switch")
+    el.append(make("span", "nk-picker-track"), make("span", "", "Installed only"))
+    el.addEventListener("click", () => { localStorage.setItem(INSTALLED_KEY, installedOnly() ? "0" : "1"); fill(page) })
+    el.update = () => el.setAttribute("aria-checked", String(installedOnly()))
+    return el
   }
 
   let showAll = false
-  const ROLES = { started: "Keep playing", installed: "Installed, never started", wild: "Wild card" }
+  const ROLES = { started: "Keep playing", installed: "Installed, new to you", wild: "Wild card" }
   const roleOf = game => (game.played >= STARTED ? "started" : game.installed ? "installed" : "wild")
   let deck = { of: "", piles: {}, hand: [] } // of: the choices it was dealt for. hand: [{ id, role }]
 
@@ -255,55 +402,106 @@
     return deck.hand.map(({ id, role }) => ({ game: here.get(id), role }))
   }
 
-  function fill(page, again = false) {
-    const length = chosen()
-    page.textContent = ""
+  const LEAVE = 150 // ms, as in the CSS
 
-    const bar = make("div", "nk-picker-criteria")
-    TIMES.forEach((time, index) => {
-      const button = chip(time.name, index === length, () => { localStorage.setItem(TIME_KEY, time.id); fill(page) })
-      button.append(make("span", "nk-picker-time", time.time))
-      bar.append(button)
-    })
-    const label = make("label", "nk-picker-filter")
-    const box = make("input")
-    box.type = "checkbox"
-    box.checked = installedOnly()
-    box.addEventListener("change", () => { localStorage.setItem(INSTALLED_KEY, box.checked ? "1" : "0"); fill(page) })
-    label.append(box, "Installed only")
-    bar.append(label)
-    page.append(bar)
+  // Games of the chosen length, before genre and energy
+  const fitting = () => readGames().filter(game => (game.length === chosen() || (chosen() === LONG && game.longToo)) && (!installedOnly() || game.installed))
 
-    const fitting = readGames().filter(game => (game.length === length || (length === LONG && game.longToo)) && (!installedOnly() || game.installed))
-    if (Object.keys(facts).length) {
-      page.append(choices(page, "Genre", GENRE_KEY, GENRES, fitting, "genre"), choices(page, "Energy", ENERGY_KEY, ENERGIES, fitting, "energy"))
-    }
-    const genre = Object.keys(facts).length ? chosenIn(GENRE_KEY, GENRES) : ""
-    const energy = Object.keys(facts).length ? chosenIn(ENERGY_KEY, ENERGIES) : ""
-    const games = fitting.filter(game => (!genre || game.genre === genre) && (!energy || game.energy === energy))
-    page.append(make("p", "nk-picker-hint", TIMES[length].hint))
-    if (!games.length) { page.append(make("p", "nk-picker-note", "No games fit here. Try another genre or energy.")); return }
+  // The page is built once and updated after that: a control that was used stays, and keeps the focus
+  function build(page) {
+    const bar = make("div", "nk-picker-bar")
+    const controls = [segmented(page)]
+    if (Object.keys(facts).length) controls.push(dropdown(page, "Genre", GENRE_KEY, GENRES, "genre", 2), dropdown(page, "Energy", ENERGY_KEY, ENERGIES, "energy", 1))
+    controls.push(installedSwitch(page))
+    bar.append(...controls)
 
-    const hand = make("div", "nk-picker-hand")
-    hand.append(...deal(games, [length, genre, energy, installedOnly()].join(), again).map(({ game, role }) => card(game, ROLES[role])))
+    const stage = make("section", "nk-picker-stage")
+    const halo = make("div", "nk-picker-halo")
+    const sky = make("div", "nk-picker-sky")
+    for (let i = 0; i < 5; i++) sky.append(make("i"))
+    halo.append(sky)
+    const table = make("div", "nk-picker-table")
+    const foot = make("div", "nk-picker-foot")
+    const line = make("h2", "nk-picker-line")
+    const count = make("p", "nk-picker-count")
+    count.setAttribute("role", "status")
     const actions = make("div", "nk-picker-actions")
-    const next = make("button", "nk-picker-deal", "Deal again")
-    next.type = "button"
-    next.disabled = games.length <= HAND
-    next.addEventListener("click", () => { fill(page, true); page.querySelector(".nk-picker-deal")?.focus() })
-    const all = chip(showAll ? "Hide the list" : `Show all ${games.length}`, showAll, () => { showAll = !showAll; fill(page) })
-    all.classList.add("nk-picker-all")
+    const next = action("nk-picker-deal", "Deal again", () => fill(page, true))
+    const all = action("nk-picker-all", "Show all", () => { showAll = !showAll; fill(page) })
     actions.append(next, all)
-    page.append(hand, actions)
-    if (!showAll) return
+    foot.append(line, count, actions)
+    stage.append(halo, foot, table)
 
+    // The halo leans away from the pointer
+    let frame = 0
+    stage.addEventListener("pointermove", event => {
+      if (frame) return
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        const box = stage.getBoundingClientRect()
+        sky.style.setProperty("--lean-x", `${((event.clientX - box.left) / box.width - .5) * -36}px`)
+        sky.style.setProperty("--lean-y", `${((event.clientY - box.top) / box.height - .5) * -24}px`)
+      })
+    })
+    const list = make("div", "nk-picker-list")
+    page.append(bar, stage, list)
+    page.view = { controls, line, count, next, all, table, list, hand: "", length: -1 }
+    drift()
+  }
+
+  // The halo only drifts in the window you look at: games run beside it
+  function drift() {
+    home?.page.toggleAttribute("data-drift", document.hasFocus() && !document.hidden)
+  }
+
+  // New cards come in while the old ones leave, in the same place
+  function swap(view, content, of) {
+    if (view.hand === of) return
+    view.hand = of
+    for (const old of view.table.querySelectorAll(":scope > :not(.nk-picker-leaving)")) {
+      old.inert = true
+      old.classList.add("nk-picker-leaving")
+      setTimeout(() => old.remove(), LEAVE)
+    }
+    view.table.append(content)
+  }
+
+  function fill(page, again = false) {
+    if (!page.view) build(page)
+    const { view } = page
+    const length = chosen(), withFacts = !!Object.keys(facts).length
+    for (const control of view.controls) control.update()
+
+    const genre = withFacts ? chosenIn(GENRE_KEY, GENRES) : "", energy = withFacts ? chosenIn(ENERGY_KEY, ENERGIES) : ""
+    const games = fitting().filter(game => (!genre || game.genre === genre) && (!energy || game.energy === energy))
+    if (view.length !== length) {
+      view.length = length
+      const [start, word] = TIMES[length].line
+      view.line.replaceChildren(`${start} `, make("em", "", word))
+    }
+    view.count.textContent = `${TIMES[length].time} \u00b7 ${games.length} ${games.length === 1 ? "game" : "games"}`
+    view.next.disabled = games.length <= HAND
+    view.all.disabled = !games.length
+    write(view.all.firstChild, showAll ? "Hide the list" : "Show all")
+    view.all.setAttribute("aria-expanded", String(showAll))
+
+    if (games.length) {
+      const dealt = deal(games, [length, genre, energy, installedOnly()].join(), again)
+      const hand = make("div", "nk-picker-hand")
+      hand.append(...dealt.map(({ game, role }) => card(game, ROLES[role])))
+      light(hand.firstChild)
+      swap(view, hand, dealt.map(({ game, role }) => `${game.id} ${role}`).join())
+    } else swap(view, make("p", "nk-picker-note", "No games fit here. Try another genre or energy."), "none")
+
+    view.list.textContent = ""
+    if (!showAll) return
     for (const [name, group] of [["Keep playing", games.filter(game => game.played >= STARTED)], ["Not started yet", games.filter(game => game.played < STARTED)]]) {
       if (!group.length) continue
       const head = make("h2", "nk-picker-section", name)
-      head.append(make("span", "nk-picker-count", String(group.length)))
+      head.append(make("span", "", String(group.length)))
       const grid = make("div", "nk-picker-grid")
-      grid.append(...group.sort(byInterest).map(game => card(game)))
-      page.append(head, grid)
+      grid.append(...group.sort(byInterest).map(listed))
+      view.list.append(head, grid)
     }
   }
 
@@ -344,6 +542,7 @@
     scroll.toggleAttribute("data-nk-picker-open", open)
     tabs.querySelectorAll("button").forEach((button, index) => button.setAttribute("aria-selected", String(open === (index === 1))))
     page.textContent = ""
+    page.view = null
     if (!open) return
     scroll.scrollTop = 0
     showAll = false
@@ -373,11 +572,17 @@
     const page = make("div", "nk-picker-page")
     scroll.prepend(tabs, page)
     home = { scroll, tabs, page }
+    // The stage fills what the window leaves
+    const fit = () => page.style.setProperty("--view", `${scroll.clientHeight - tabs.offsetHeight - parseFloat(getComputedStyle(scroll).paddingTop) - parseFloat(getComputedStyle(scroll).paddingBottom)}px`)
+    new ResizeObserver(fit).observe(scroll)
+    fit()
     console.info("[NEVKO] Game Picker: tab added")
     show(false)
   }
 
   if (!shared) return
+  for (const event of ["focus", "blur"]) window.addEventListener(event, drift)
+  document.addEventListener("visibilitychange", drift)
   setInterval(() => {
     if (document.hidden || !shared.collectionStore) return
     try {

@@ -1,4 +1,5 @@
-/* "Pick a game" tab on the library home. Script: Game Picker.js */
+/* "Pick a game" tab on the library home. Script: Game Picker.js
+   One version for both looks: --en-* comes from Enhalation, without it the theme's own variables are used */
 
 [data-nk-picker-open] > :not(.nk-picker-tabs, .nk-picker-page) {
 	display: none !important;
@@ -6,14 +7,45 @@
 
 .nk-picker-tabs,
 .nk-picker-page {
+	--pk-accent: var(--SystemAccentColor, #1a9fff);
+	--pk-ink: var(--en-ink, var(--text-light-color, #dfe3e6));
+	--pk-muted: var(--en-ink-muted, #a3adb8);
+	--pk-hover: var(--en-hover, var(--button-hover-background, #ffffff1f));
+	--pk-clay: var(--en-clay, var(--button-background, #ffffff14));
+	--pk-raised: var(--en-clay-raised, none);
+	--pk-lift: var(--en-clay-lift, none);
+	--pk-pressed: var(--en-clay-pressed, none);
+	--pk-track: var(--en-film-strong, #ffffff26);
+	--pk-solid: var(--en-solid, var(--context-menu-background, #232334));
+	--pk-control: var(--button-radius, 6px);
+	--pk-font: var(--en-font, "Motiva Sans", Arial, sans-serif);
+	--pk-display: var(--en-font-display, "Motiva Sans", Arial, sans-serif);
+	/* On the halo: its own light and dark, whatever is around it */
+	--pk-deep: #11111b;
+	--pk-on-halo: #11111b;
+	--pk-halo-1: color-mix(in oklab, var(--pk-accent) 82%, white);
+	--pk-halo-2: color-mix(in oklab, var(--pk-accent) 34%, #b4befe);
+	--pk-halo-3: #cba6f7;
+	--pk-spark: #fab387;
+	--pk-core: linear-gradient(115deg, var(--pk-halo-1), var(--pk-halo-2) 50%, var(--pk-halo-1));
+	--pk-glow: 0 10px 30px -8px color-mix(in oklab, var(--pk-accent) 50%, transparent), 0 2px 12px -2px color-mix(in oklab, var(--pk-halo-2) 40%, transparent);
+	--pk-glass: #232334eb;
+	--pk-rim: inset 0 1px 0 #f5e0dc29;
+	--pk-float: 0 30px 60px -20px #08080de6, 0 12px 24px -12px #08080d99;
+	--pk-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+	--pk-out: cubic-bezier(.16, 1, .3, 1);
+	--pk-spring: cubic-bezier(.34, 1.56, .64, 1);
+	--pk-exit: cubic-bezier(.5, 0, .75, 0);
+
 	box-sizing: border-box;
 	padding-inline: 24px;
-	font-family: "Motiva Sans", Arial, sans-serif;
-	color: #dfe3e6;
+	font-family: var(--pk-font);
+	color: var(--pk-ink);
 }
 
-.nk-picker-tabs button,
-.nk-picker-page button {
+:is(.nk-picker-tabs, .nk-picker-page) button {
+	margin: 0;
+	padding: 0;
 	border: 0;
 	background: none;
 	font: inherit;
@@ -21,10 +53,8 @@
 	cursor: pointer;
 }
 
-.nk-picker-tabs button:focus-visible,
-.nk-picker-page button:focus-visible,
-.nk-picker-filter input:focus-visible {
-	outline: 2px solid var(--SystemAccentColor, #1a9fff);
+:is(.nk-picker-tabs, .nk-picker-page) button:focus-visible {
+	outline: 2px solid var(--pk-accent);
 	outline-offset: 2px;
 }
 
@@ -33,191 +63,463 @@
 	position: relative;
 	z-index: 2;
 	display: flex;
-	gap: 24px;
-	padding-top: 12px;
+	gap: 4px;
+	padding-block: 12px 4px;
 }
 
 .nk-picker-tabs .nk-picker-tab {
-	padding: 6px 0;
-	border-bottom: 2px solid transparent;
+	position: relative;
+	height: 32px;
+	padding-inline: 14px;
+	border-radius: var(--pk-control);
 	font-size: 14px;
 	font-weight: 500;
-	color: #a3adb8;
+	color: var(--pk-muted);
+	transition: color .2s, background-color .2s;
 }
 
 .nk-picker-tabs .nk-picker-tab:hover {
-	color: #fff;
+	background: var(--pk-hover);
+	color: var(--pk-ink);
 }
 
 .nk-picker-tabs .nk-picker-tab[aria-selected="true"] {
-	border-color: var(--SystemAccentColor, #1a9fff);
-	color: #fff;
+	background: linear-gradient(var(--pk-accent), var(--pk-accent)) 50% calc(100% - 3px) / 22px 2px no-repeat, var(--pk-clay);
+	box-shadow: var(--pk-raised);
+	color: var(--pk-ink);
 }
 
-/* Criteria */
-.nk-picker-page:not(:empty) {
-	padding-block: 16px 48px;
+/* Page: a bar and a stage that fill the window, the whole list under them when it is open */
+.nk-picker-page {
+	container-type: inline-size;
+	font-size: 14px;
+	line-height: 1.4;
 }
 
-.nk-picker-criteria {
+.nk-picker-bar {
+	position: relative;
+	z-index: 3; /* its menus float over the stage */
+	box-sizing: border-box;
 	display: flex;
-	flex-wrap: wrap;
 	align-items: center;
-	gap: 8px;
+	gap: 16px;
+	height: 64px;
+	white-space: nowrap;
+}
+
+/* A label with a copy under it, see the end */
+.nk-picker-roll {
+	display: inline-block;
+	overflow: hidden;
+	height: 1.4em;
+	line-height: 1.4;
+	vertical-align: top;
+}
+
+.nk-picker-roll > span {
+	position: relative;
+	display: block;
+}
+
+/* Time */
+.nk-picker-times {
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(4, 124px);
+}
+
+.nk-picker-thumb {
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: 25%;
+	border-radius: var(--pk-control);
+	background: linear-gradient(var(--pk-accent), var(--pk-accent)) 50% calc(100% - 4px) / 22px 2px no-repeat, var(--pk-clay);
+	box-shadow: var(--pk-raised);
+	transform: translateX(calc(var(--at, 0) * 100%));
+	transition: transform .42s var(--pk-spring);
 }
 
 .nk-picker-page .nk-picker-criterion {
-	padding: 7px 14px;
-	border-radius: var(--button-radius, 4px);
-	background: rgb(255 255 255 / 8%);
+	position: relative;
+	height: 38px;
+	border-radius: var(--pk-control);
 	font-size: 13px;
+	font-weight: 500;
+	text-align: center;
+	color: var(--pk-muted);
+	transition: color .2s, scale .28s var(--pk-out);
 }
 
-.nk-picker-page .nk-picker-criterion:hover {
-	background: rgb(255 255 255 / 14%);
+.nk-picker-page .nk-picker-criterion:is(:hover, [aria-checked="true"]) {
+	color: var(--pk-ink);
 }
 
-.nk-picker-page .nk-picker-criterion[aria-pressed="true"] {
-	background: #dfe3e6;
-	color: #14181d;
+/* Genre, energy */
+.nk-picker-dropdown {
+	position: relative;
 }
 
-.nk-picker-filter {
+.nk-picker-page .nk-picker-trigger {
 	display: flex;
 	align-items: center;
-	gap: 6px;
-	margin-left: auto;
+	gap: 8px;
+	width: 184px;
+	height: 38px;
+	padding-inline: 14px;
+	border-radius: var(--pk-control);
+	background: var(--pk-clay);
+	box-shadow: var(--pk-raised);
 	font-size: 13px;
-	cursor: pointer;
+	font-weight: 500;
+	transition: box-shadow .28s var(--pk-out), scale .28s var(--pk-out);
 }
 
-.nk-picker-filter input {
-	margin: 0;
-	accent-color: var(--SystemAccentColor, #1a9fff);
+.nk-picker-page .nk-picker-trigger::after {
+	content: "";
+	width: 6px;
+	height: 6px;
+	margin: -3px 2px 0 auto;
+	border: solid var(--pk-muted);
+	border-width: 0 1.5px 1.5px 0;
+	border-radius: 1px;
+	rotate: 45deg;
 }
 
-.nk-picker-hint,
-.nk-picker-note {
-	max-width: 70ch;
-	margin: 12px 0 0;
-	font-size: 13px;
-	line-height: 1.5;
-	color: #a3adb8;
+.nk-picker-page .nk-picker-trigger:hover {
+	box-shadow: var(--pk-lift);
 }
 
-.nk-picker-note {
-	margin-top: 28px;
-}
-
-.nk-picker-choices {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 6px;
-	margin-top: 10px;
+.nk-picker-page .nk-picker-trigger:is(:active, [aria-expanded="true"]) {
+	box-shadow: var(--pk-pressed);
 }
 
 .nk-picker-label {
-	min-width: 52px;
-	font-size: 13px;
-	color: #a3adb8;
+	color: var(--pk-muted);
+	font-weight: 400;
 }
 
-.nk-picker-page .nk-picker-choices .nk-picker-criterion {
-	padding: 4px 10px;
-	font-size: 12px;
-}
-
-/* The three dealt */
-.nk-picker-hand {
+.nk-picker-menu {
+	position: absolute;
+	top: calc(100% + 8px);
+	left: 0;
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 220px));
-	gap: 24px;
-	margin-top: 20px;
+	grid-template-columns: repeat(var(--columns, 1), minmax(128px, 1fr));
+	min-width: 100%;
+	box-sizing: border-box;
+	padding: 6px;
+	border-radius: 18px;
+	background: var(--pk-glass);
+	backdrop-filter: blur(36px) saturate(170%);
+	box-shadow: var(--pk-float), var(--pk-rim);
+	color: #cdd6f4;
+	animation: nk-picker-unroll .28s var(--pk-out);
 }
 
-.nk-picker-role {
-	margin-bottom: 8px;
+.nk-picker-menu.nk-picker-leaving {
+	opacity: 0;
+	transition: opacity .15s var(--pk-exit);
+}
+
+@keyframes nk-picker-unroll {
+	from {
+		clip-path: inset(0 0 100% 0 round 18px);
+		translate: 0 -6px;
+	}
+	to {
+		clip-path: inset(0 0 0 0 round 18px);
+	}
+}
+
+.nk-picker-pill {
+	position: absolute;
+	top: 0;
+	left: 0;
+	border-radius: 12px;
+	background: color-mix(in oklab, #cdd6f4 10%, transparent);
+	opacity: 0;
+	transition: transform .28s var(--pk-out), opacity .15s;
+}
+
+.nk-picker-page .nk-picker-option {
+	position: relative;
+	height: 34px;
+	padding-inline: 12px;
+	border-radius: 12px;
 	font-size: 13px;
-	color: #a3adb8;
+	text-align: start;
 }
 
-.nk-picker-hand .nk-picker-name {
-	font-size: 15px;
-	font-weight: 500;
-	color: #fff;
+.nk-picker-page .nk-picker-option:focus-visible {
+	outline-offset: -2px;
+}
+
+.nk-picker-page .nk-picker-option[aria-selected="true"] {
+	font-weight: 600;
+	color: color-mix(in oklab, var(--pk-accent) 62%, #cdd6f4);
+}
+
+/* Installed only */
+.nk-picker-page .nk-picker-filter {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: 38px;
+	margin-inline-start: auto;
+	border-radius: var(--pk-control);
+	font-size: 13px;
+}
+
+.nk-picker-track {
+	box-sizing: border-box;
+	width: 38px;
+	height: 22px;
+	padding: 3px;
+	border-radius: 11px;
+	background: var(--pk-track);
+	transition: background-color .2s;
+}
+
+.nk-picker-track::before {
+	content: "";
+	display: block;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: var(--en-thumb, #dfe3e6);
+	transition: transform .42s var(--pk-spring), background-color .2s;
+}
+
+.nk-picker-filter[aria-checked="true"] .nk-picker-track {
+	background: var(--pk-accent);
+}
+
+.nk-picker-filter[aria-checked="true"] .nk-picker-track::before {
+	background: var(--pk-on-halo);
+	transform: translateX(16px);
+}
+
+/* Stage */
+.nk-picker-stage {
+	position: relative;
+	isolation: isolate;
+	box-sizing: border-box;
+	display: grid;
+	grid-template-columns: minmax(230px, 1fr) auto;
+	gap: 32px;
+	height: max(400px, calc(var(--view, 700px) - 64px - 24px));
+	padding: 34px 36px 32px;
+	overflow: hidden;
+	border-radius: 28px;
+	color: #cdd6f4;
+}
+
+.nk-picker-halo {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	overflow: hidden;
+	border-radius: inherit;
+	background: var(--pk-deep);
+}
+
+.nk-picker-sky {
+	position: absolute;
+	inset: -40px;
+	filter: saturate(135%);
+	transform: translate(var(--lean-x, 0), var(--lean-y, 0));
+	transition: transform .9s var(--pk-out);
+}
+
+/* Soft gradients, not filter: blur(): the same look, and nothing to blur again in every frame */
+.nk-picker-sky > i {
+	position: absolute;
+	width: var(--w);
+	height: var(--h);
+	left: var(--l);
+	top: var(--t);
+	background: radial-gradient(closest-side, var(--c), color-mix(in oklab, var(--c) 62%, transparent) 34%, color-mix(in oklab, var(--c) 20%, transparent) 68%, transparent);
+	opacity: var(--o);
+	animation: nk-picker-drift 18s ease-in-out infinite alternate paused;
+}
+
+[data-drift] .nk-picker-sky > i {
+	animation-play-state: running;
+}
+
+.nk-picker-sky > i:nth-child(1) { --c: var(--pk-halo-1); --w: 62%; --h: 110%; --l: 48%; --t: -38%; --o: .8; --dx: -5%; --dy: 7%; }
+.nk-picker-sky > i:nth-child(2) { --c: var(--pk-halo-2); --w: 58%; --h: 105%; --l: 14%; --t: -30%; --o: .72; --dx: 7%; --dy: 5%; }
+.nk-picker-sky > i:nth-child(3) { --c: color-mix(in oklab, var(--pk-halo-1), var(--pk-halo-2)); --w: 60%; --h: 90%; --l: 34%; --t: 26%; --o: .5; --dx: 4%; --dy: -8%; }
+.nk-picker-sky > i:nth-child(4) { --c: var(--pk-halo-3); --w: 50%; --h: 95%; --l: 62%; --t: 30%; --o: .62; --dx: -8%; --dy: -5%; }
+.nk-picker-sky > i:nth-child(5) { --c: var(--pk-spark); --w: 20%; --h: 40%; --l: 80%; --t: 62%; --o: .55; --dx: -14%; --dy: -12%; }
+
+@keyframes nk-picker-drift {
+	to {
+		transform: translate(var(--dx), var(--dy)) scale(1.08);
+	}
+}
+
+/* A scrim from the lower left, under the headline, and the grain over everything */
+.nk-picker-halo::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background: radial-gradient(120% 135% at 0 100%, var(--pk-deep) 22%, color-mix(in srgb, var(--pk-deep) 78%, transparent) 40%, transparent 72%);
+}
+
+.nk-picker-halo::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	background: var(--pk-grain);
+	mix-blend-mode: overlay;
+	opacity: .22;
+}
+
+/* Lower left: headline, count, buttons */
+.nk-picker-foot {
+	align-self: end;
+	min-width: 0;
+}
+
+.nk-picker-line {
+	--en-font: var(--pk-display);
+	margin: 0;
+	font-family: var(--pk-display);
+	font-size: clamp(30px, 4cqi, 88px);
+	font-weight: 700;
+	line-height: 1.02;
+	letter-spacing: -.035em;
+	text-wrap: balance;
+	color: #cdd6f4;
+}
+
+.nk-picker-line em {
+	--en-font: "Instrument Serif", Georgia, serif;
+	font-family: "Instrument Serif", Georgia, serif;
+	font-size: 1.12em;
+	font-weight: 400;
+	font-style: italic;
+	letter-spacing: -.01em;
+}
+
+.nk-picker-count {
+	margin: 14px 0 0;
+	font-size: 14px;
+	font-variant-numeric: tabular-nums;
+	color: #bac2de;
 }
 
 .nk-picker-actions {
 	display: flex;
-	gap: 8px;
+	flex-wrap: wrap;
+	gap: 10px;
 	margin-top: 20px;
 }
 
-.nk-picker-page .nk-picker-deal {
-	padding: 9px 20px;
-	border-radius: var(--button-radius, 4px);
-	background: var(--SystemAccentColor, #1a9fff);
-	font-size: 14px;
-	font-weight: 500;
-	color: #fff;
-}
-
-.nk-picker-page .nk-picker-deal:hover {
-	filter: brightness(1.12);
-}
-
-.nk-picker-page .nk-picker-deal:disabled {
-	opacity: 0.4;
-	cursor: default;
-	filter: none;
-}
-
-/* Games */
-.nk-picker-section {
-	margin: 28px 0 12px;
-	font-size: 16px;
-	font-weight: 500;
-	color: #fff;
-}
-
-.nk-picker-count {
-	margin-left: 8px;
+/* Every button on the halo is glass, one is the lamp */
+.nk-picker-page :is(.nk-picker-deal, .nk-picker-all, .nk-picker-go) {
+	height: 38px;
+	padding-inline: 18px;
+	border-radius: 12px;
+	background: var(--pk-glass);
+	box-shadow: var(--pk-rim);
 	font-size: 13px;
-	font-weight: 400;
-	color: #a3adb8;
+	font-weight: 600;
+	color: #cdd6f4;
+	transition: background-color .2s, scale .28s var(--pk-out), box-shadow .28s;
 }
 
-.nk-picker-grid {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
-	gap: 20px 16px;
+.nk-picker-page :is(.nk-picker-deal, .nk-picker-all, .nk-picker-go):enabled:hover {
+	background: #313244;
 }
 
-.nk-picker-page .nk-picker-card {
+.nk-picker-page :is(.nk-picker-deal, .nk-picker-all):disabled {
+	box-shadow: none;
+	color: #a6adc8;
+	cursor: default;
+}
+
+.nk-picker-page [data-lit] .nk-picker-go.nk-picker-go:enabled {
+	background: var(--pk-core);
+	box-shadow: var(--pk-glow);
+	color: var(--pk-on-halo);
+}
+
+.nk-picker-page button:enabled:active:not(.nk-picker-open, .nk-picker-option) {
+	scale: .972;
+	transition-duration: .09s;
+}
+
+/* The three dealt: the cover fills the height, the panel lies over its lower edge */
+.nk-picker-table {
+	position: relative;
+	min-height: 0;
+}
+
+.nk-picker-hand {
 	display: flex;
-	flex-direction: column;
-	align-items: stretch; /* Steam's browser starts buttons at flex-start: the cover would have no width */
+	gap: 22px;
+	height: 100%;
+}
+
+.nk-picker-card {
+	--cover: min(900px, calc(var(--view, 700px) - 64px - 24px - 66px - 26px), 27cqi);
+	position: relative;
+	align-self: center;
+	height: calc(var(--cover) + 26px);
+	width: calc(var(--cover) * 2 / 3);
+	min-height: 308px;
+	min-width: 188px;
+	transition: translate .52s var(--pk-out);
+	animation: nk-picker-in .52s var(--pk-out) backwards;
+}
+
+.nk-picker-card:nth-child(1) { animation-delay: .1s; }
+.nk-picker-card:nth-child(2) { animation-delay: .17s; }
+.nk-picker-card:nth-child(3) { animation-delay: .24s; }
+
+.nk-picker-card[data-lit] {
+	translate: 0 -6px;
+}
+
+@keyframes nk-picker-in {
+	from {
+		opacity: 0;
+		transform: translateY(28px) scale(.97);
+	}
+}
+
+.nk-picker-table > .nk-picker-leaving {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	transform: translateY(-10px);
+	transition: opacity .15s var(--pk-exit), transform .15s var(--pk-exit);
+}
+
+.nk-picker-leaving .nk-picker-card {
+	animation: none;
+}
+
+.nk-picker-page .nk-picker-open {
+	position: absolute;
+	inset: 0 0 26px;
+	display: block;
 	width: 100%;
-	min-width: 0;
-	padding: 0;
-	text-align: left;
+	border-radius: 18px;
+	box-shadow: var(--pk-float);
 }
 
 .nk-picker-cover {
 	position: relative;
 	display: block;
 	width: 100%;
-	aspect-ratio: 2 / 3;
-	margin-bottom: 8px;
+	height: 100%;
 	overflow: hidden;
-	border-radius: 4px;
-	background: #232b35;
-	transition: filter 0.12s;
-}
-
-.nk-picker-card:hover .nk-picker-cover {
-	filter: brightness(1.15);
+	border-radius: 18px;
+	background: #181825;
 }
 
 .nk-picker-cover img {
@@ -236,40 +538,300 @@
 	padding: 10px;
 	font-size: 13px;
 	text-align: center;
+	color: #cdd6f4;
 }
 
-.nk-picker-installed {
+.nk-picker-panel {
 	position: absolute;
-	left: 6px;
-	bottom: 6px;
-	padding: 2px 6px;
-	border-radius: 3px;
-	background: rgb(10 13 17 / 85%);
-	font-size: 11px;
+	inset: auto 10px 0;
+	box-sizing: border-box;
+	display: grid;
+	padding: 12px 14px 14px;
+	border-radius: 14px;
+	background: radial-gradient(180px at var(--pk-x, 50%) var(--pk-y, -80px), #f5e0dc1c, transparent), var(--pk-glass);
+	backdrop-filter: blur(36px) saturate(170%);
+	box-shadow: var(--pk-float), var(--pk-rim);
+}
+
+.nk-picker-panel::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: var(--pk-grain);
+	opacity: .05;
+	pointer-events: none;
+}
+
+.nk-picker-panel > * {
+	position: relative;
+}
+
+.nk-picker-role {
+	overflow: hidden;
+	font-size: 12px;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	color: color-mix(in oklab, var(--pk-accent) 62%, #cdd6f4);
 }
 
 .nk-picker-name {
 	max-width: 100%;
 	overflow: hidden;
-	font-size: 13px;
+	font-size: 14px;
+	font-weight: 600;
 	white-space: nowrap;
 	text-overflow: ellipsis;
+}
+
+.nk-picker-minutes {
+	display: flex;
+	align-items: baseline;
+	gap: 7px;
+	margin: 0;
+	font-size: 12px;
+	white-space: nowrap;
+	color: #a6adc8;
+}
+
+.nk-picker-minutes b {
+	--en-font: var(--pk-display);
+	font-family: var(--pk-display);
+	font-size: 50px;
+	font-weight: 700;
+	line-height: 1.04;
+	letter-spacing: -.04em;
+	color: #cdd6f4;
+}
+
+.nk-picker-played {
+	font-size: 13px;
+	color: #a6adc8;
+}
+
+.nk-picker-page .nk-picker-go {
+	height: 34px;
+	margin-top: 10px;
+	border-radius: 10px;
+}
+
+.nk-picker-page .nk-picker-card:not([data-lit]) .nk-picker-go {
+	background: #cdd6f41c;
+}
+
+.nk-picker-note {
+	align-self: center;
+	margin: 0;
+	width: 40ch;
+	color: #cdd6f4;
+}
+
+/* The whole list */
+.nk-picker-list:not(:empty) {
+	padding-block: 8px 48px;
+}
+
+.nk-picker-section {
+	--en-font: var(--pk-display);
+	margin: 28px 0 14px;
+	font-family: var(--pk-display);
+	font-size: 22px;
+	font-weight: 700;
+	letter-spacing: -.02em;
+}
+
+.nk-picker-section > span {
+	--en-font: var(--pk-font);
+	margin-inline-start: 10px;
+	font-family: var(--pk-font);
+	font-size: 13px;
+	font-weight: 400;
+	letter-spacing: 0;
+	color: var(--pk-muted);
+}
+
+.nk-picker-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+	gap: 22px 16px;
+}
+
+.nk-picker-page .nk-picker-listed {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch; /* Steam's browser starts buttons at flex-start: the cover would have no width */
+	width: 100%;
+	min-width: 0;
+	text-align: start;
+	transition: translate .28s var(--pk-out);
+}
+
+.nk-picker-listed:hover {
+	translate: 0 -4px;
+}
+
+.nk-picker-listed .nk-picker-cover {
+	height: auto;
+	aspect-ratio: 2 / 3;
+	margin-bottom: 8px;
+	border-radius: 11px;
+}
+
+.nk-picker-listed .nk-picker-name {
+	font-size: 13px;
+	font-weight: 500;
 }
 
 .nk-picker-detail {
 	margin-top: 2px;
 	font-size: 12px;
-	color: #a3adb8;
+	color: var(--pk-muted);
 }
 
-@media (prefers-reduced-motion: reduce) {
-	.nk-picker-cover {
-		transition: none;
+/* A narrow window: the headline goes under the cards, the bar gives up its labels */
+@container (max-width: 1040px) {
+	.nk-picker-bar {
+		gap: 10px;
+	}
+	.nk-picker-times {
+		grid-template-columns: repeat(4, 98px);
+	}
+	.nk-picker-page .nk-picker-trigger {
+		width: 116px;
+		padding-inline: 12px;
+	}
+	.nk-picker-label {
+		display: none;
+	}
+	.nk-picker-stage {
+		grid-template-columns: 1fr;
+		grid-template-rows: minmax(0, 1fr) auto;
+		gap: 14px;
+		padding: 22px 22px 18px;
+	}
+	.nk-picker-halo::before {
+		background: linear-gradient(to top, var(--pk-deep) 16%, color-mix(in srgb, var(--pk-deep) 70%, transparent) 34%, transparent 70%);
+	}
+	.nk-picker-table {
+		order: -1;
+	}
+	.nk-picker-hand {
+		justify-content: space-between;
+		gap: 16px;
+	}
+	.nk-picker-card {
+		flex: 1;
+		width: auto;
+		height: 100%;
+		min-width: 0;
+		min-height: 0;
+	}
+	.nk-picker-foot {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		align-items: end;
+	}
+	.nk-picker-count {
+		grid-row: 2;
+		margin-top: 4px;
+	}
+	.nk-picker-actions {
+		grid-area: 1 / 2 / 3 / 3;
+		margin: 0;
 	}
 }
 
-.nk-picker-time {
-	margin-left: 8px;
-	opacity: .65;
-	font-variant-numeric: tabular-nums;
+/* An ultrawide window: the panel moves to the cover's right edge */
+@container (min-width: 2000px) {
+	.nk-picker-stage {
+		padding: 48px 64px 56px;
+	}
+	.nk-picker-hand {
+		gap: 40px;
+	}
+	.nk-picker-card {
+		--cover: min(900px, calc(var(--view, 700px) - 64px - 24px - 104px - 12px), 42cqi - 361px);
+		height: var(--cover);
+		width: calc(var(--cover) * 2 / 3 + 150px);
+	}
+	.nk-picker-page .nk-picker-open {
+		inset: 0 150px 0 0;
+		width: auto;
+	}
+	.nk-picker-panel {
+		inset: auto 0 44px auto;
+		width: 262px;
+		padding: 18px 20px 20px;
+	}
+	.nk-picker-name {
+		font-size: 16px;
+	}
+	.nk-picker-minutes {
+		flex-direction: column;
+		gap: 0;
+		margin-block: 6px 8px;
+		font-size: 13px;
+	}
+	.nk-picker-minutes b {
+		font-size: 104px;
+		line-height: .92;
+	}
+	.nk-picker-page .nk-picker-go {
+		height: 40px;
+		margin-top: 16px;
+	}
+	.nk-picker-listed .nk-picker-name {
+		font-size: 13px;
+	}
+}
+
+/* Labels roll over to their copy on hover */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.nk-picker-roll > span::after {
+		content: attr(data-text);
+		position: absolute;
+		top: 100%;
+		left: 0;
+	}
+	.nk-picker-roll > span {
+		transition: transform .42s var(--pk-out);
+	}
+	button:enabled:hover > .nk-picker-roll > span {
+		transform: translateY(-100%);
+	}
+}
+
+/* Reduced motion: short fades, nothing travels */
+@media (prefers-reduced-motion: reduce) {
+	.nk-picker-sky,
+	.nk-picker-thumb,
+	.nk-picker-pill,
+	.nk-picker-track::before,
+	.nk-picker-card,
+	.nk-picker-listed {
+		transition: none;
+	}
+	[data-drift] .nk-picker-sky > i {
+		animation: none;
+	}
+	.nk-picker-card,
+	.nk-picker-menu {
+		animation: nk-picker-fade .15s;
+	}
+	.nk-picker-table > .nk-picker-leaving {
+		transform: none;
+	}
+	.nk-picker-card[data-lit],
+	.nk-picker-listed:hover {
+		translate: none;
+	}
+	.nk-picker-page button:enabled:active:not(#nk) {
+		scale: none;
+	}
+}
+
+@keyframes nk-picker-fade {
+	from {
+		opacity: 0;
+	}
 }
