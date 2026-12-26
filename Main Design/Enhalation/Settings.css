@@ -1,0 +1,119 @@
+/* Enhalation | Settings, Properties and what is built from the same parts. The controls themselves: Controls.css
+   These are windows of their own: nothing is see-through */
+
+@container style(--nk-look: enhalation) and style(--en: on) {
+	:is(._2sssIwe0duyIrFvat2oXzH, #en) /* PagedSettingsDialog */ {
+		background: var(--en-ground);
+
+		/* Page list */
+		& ._2kwFFHckg8jvnwJfg9-la8 /* PagedSettingsDialog_PageListColumn */ {
+			background: var(--en-ground-sunken);
+		}
+		& ._2rjVTGz8aLvqOdz5v2gq5C /* PagedSettingsDialog_Title */ {
+			--en-font: var(--en-font-display);
+			font-size: 18px;
+			letter-spacing: -.01em;
+			text-transform: none;
+			color: var(--en-ink);
+		}
+		& ._1-vlriAtKYDViAEunue4VO /* PagedSettingsDialog_PageListItem */ {
+			position: relative;
+			margin-inline: 8px;
+			padding-inline: 14px 8px;
+			border-radius: 12px;
+			color: var(--en-ink-soft);
+			transition: background-color .2s var(--en-out);
+		}
+		& ._1-vlriAtKYDViAEunue4VO ._1rD8X96FdnksZLvRRlEiCR /* PageListItem_Icon */ {
+			color: var(--en-ink-muted);
+		}
+		& ._1-vlriAtKYDViAEunue4VO:hover {
+			background: var(--en-hover);
+			color: var(--en-ink);
+		}
+		& ._1-vlriAtKYDViAEunue4VO._2DpXjzK3WWsOtUWUrcuOG7 /* Active */ {
+			background: var(--en-film);
+			color: var(--en-ink);
+		}
+		& ._1-vlriAtKYDViAEunue4VO._2DpXjzK3WWsOtUWUrcuOG7 ._1rD8X96FdnksZLvRRlEiCR {
+			color: var(--en-accent-ink);
+		}
+		& ._1-vlriAtKYDViAEunue4VO._2DpXjzK3WWsOtUWUrcuOG7::before {
+			content: "";
+			position: absolute;
+			inset-block: 11px;
+			inset-inline-start: 0;
+			width: 3px;
+			border-radius: 3px;
+			background: var(--en-accent);
+		}
+		& ._1Hye7o1wYIfc9TE9QKRW4T /* PageListSeparator */ {
+			height: 10px;
+			background: none;
+		}
+
+		/* The page */
+		& .OX7USkJ5dDP_icD00Gal6, /* PagedSettingDialog_ContentColumn */
+		& .CFTLX2wIKOK3hNV-fS7_V /* PagedSettingsDialog_PageContent */ {
+			background: var(--en-ground);
+		}
+		& .CFTLX2wIKOK3hNV-fS7_V .DialogHeader {
+			--en-font: var(--en-font-display);
+			font-size: 34px;
+			font-weight: 700;
+			letter-spacing: -.03em;
+			line-height: 40px;
+			text-transform: none;
+			color: var(--en-ink);
+		}
+		& :is(._2rK4YqGvSzXLj1bPZL8xMJ, .SettingsDialogSubHeader) /* SettingsDialogSubHeader */ {
+			font-size: 14px;
+			font-weight: 600;
+			letter-spacing: 0;
+			text-transform: none;
+			color: var(--en-ink);
+		}
+
+		/* Rows */
+		& .eKmEXJCm_lgme24Fp_HWt /* Field */ {
+			box-sizing: border-box;
+			border-radius: var(--en-r-md);
+		}
+		& .eKmEXJCm_lgme24Fp_HWt:is(.xIITXDcM70faUNqssgUyx, .GxgIyq8R5xTOeu4ftGrgX) /* StandardPadding, WithBottomSeparatorStandard */ {
+			flex-shrink: 0; /* a min-height lets the column squeeze it below its text */
+			min-height: 60px;
+		}
+		& .eKmEXJCm_lgme24Fp_HWt._2CCdODv0vfzOMrEBUzZwfI /* Background */ {
+			background: var(--en-film);
+		}
+		& .PSZtxj2h3MlyYv-c9dgke /* FieldRightColumn */ {
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+		}
+		& ._3Vl2zkYPoCpw1q_1n28D3z /* FakeContainer: a row of two lines */ {
+			flex-shrink: 0;
+			border-radius: var(--en-r-md);
+			background: var(--en-film);
+		}
+		& .r3hOLjghfVd2FkvKjlsrO /* SectionTopLine */ {
+			border-color: transparent;
+		}
+		& ._1KmR8MOpvgQ9OO2AmwOCca /* BlueHighlight */ {
+			color: var(--en-accent-ink);
+		}
+		& .eKmEXJCm_lgme24Fp_HWt::after {
+			display: none;
+		}
+		& ._3jMlJm4PQCA8SfNlUR99Fo /* FieldLabel */ {
+			font-weight: 400;
+			color: var(--en-ink);
+		}
+		& :is(._1W1to_azoBRG95oNAFpf9Q, ._1W1to_azoBRG95oNAFpf9Q div, ._3w92Ej5Kq7nbt5WACQ6jwI, ._1cB0qtF0paHWWyj1XNcnbG, ._3qIXY674NedSZNa-CXtNlt) /* EntryValue, FieldDescription, SettingsDialogDescriptionText, the line under a name */ {
+			color: var(--en-ink-muted);
+		}
+		& .RmxP90Yut4EIwychIEg51 /* SettingsLink */ {
+			color: var(--en-accent-ink);
+		}
+	}
+}
