@@ -1,0 +1,373 @@
+/* Enhalation | Game page: the art melts into the ground, the play bar sits on it. No blur: a game runs beside this page */
+
+@container style(--nk-look: enhalation) and style(--en: on) {
+	:is(.MillenniumWindow_MainSteamWindow, #en) {
+		& ._2l416KfEtI4CL0mCUEmOBw /* ScrollContainer */ {
+			background: var(--en-ground);
+		}
+
+		/* The art, over its last 190px */
+		& .NZMJ6g2iVnFsOOp-lDmIP /* TopCapsule */ {
+			overflow: visible;
+		}
+		& ._1IX7FPSY9Jb82KhBVBSkZa /* HeaderBackgroundImage */ > :is(.QlR9EFwTdUNm_J5vx54_Z, .HSQWw9HUAP6jtA2OZjS-u) /* ImgContainer, ImgBlur */ {
+			height: 384px;
+			mask-image: linear-gradient(#000 calc(100% - 190px), #0000);
+		}
+		& :is(._3_IUVzR9tpG_JKEjhwXEAb, ._1Qa-Aq8WFiF9584yU_1xuC) /* ImgBlurBackdrop, Backdrop: the art again, blurred */ {
+			display: none;
+		}
+		& ._1HS4twEHtDJ_8MWgJT4VBd /* InCollection */ {
+			border-color: transparent;
+			border-radius: 8px;
+			background: #11111bb8;
+			backdrop-filter: none;
+			color: var(--en-ink);
+		}
+
+		/* Play bar */
+		& ._3fLo166MlaNqP8r8tTyRz /* PlayBar */ {
+			background: none;
+			box-shadow: none;
+		}
+		& ._39RheXihcN6H2k2muQTjkI ._3fLo166MlaNqP8r8tTyRz /* StickyHeader */ {
+			background: var(--en-ground);
+			box-shadow: 0 14px 22px -16px #08080dcc;
+		}
+		& ._1U7LKpx70kEsz3jJwAFOi- ._2zxzStp5qY5M1evOm8keES /* ActionSection, InPage */ {
+			height: 52px;
+		}
+
+		/* The button: clay, whatever it does. Play is the lamp, Update flat accent, Stop has a green dot */
+		& ._1FnJ6dPuknQFQ2RTpKTI16 > ._2AzIX5kl9k6JnxLfR5H4kX /* PlayButtonContainer > ButtonChild */ {
+			border-radius: var(--en-r-md);
+			background: var(--en-clay);
+			box-shadow: var(--en-clay-raised);
+			color: var(--en-ink);
+			transition: box-shadow .28s var(--en-out), scale .28s var(--en-out), filter .2s;
+		}
+		& ._1FnJ6dPuknQFQ2RTpKTI16 > ._2AzIX5kl9k6JnxLfR5H4kX:hover {
+			box-shadow: var(--en-clay-lift);
+		}
+		& ._1FnJ6dPuknQFQ2RTpKTI16 > ._2AzIX5kl9k6JnxLfR5H4kX:active {
+			box-shadow: var(--en-clay-pressed);
+		}
+		& ._1FnJ6dPuknQFQ2RTpKTI16 > ._2AzIX5kl9k6JnxLfR5H4kX svg {
+			fill: currentColor;
+			color: inherit;
+		}
+		& ._3ydigb6zZAjJ0JCDgHwSYA ._33cnXIqTRgRr49_FNXIHj6 /* PlayButton, ButtonText */ {
+			font-weight: 600;
+			letter-spacing: 0;
+			text-transform: none;
+			color: inherit;
+		}
+		& ._1U7LKpx70kEsz3jJwAFOi- ._3ydigb6zZAjJ0JCDgHwSYA ._33cnXIqTRgRr49_FNXIHj6 {
+			font-size: 17px;
+		}
+		& ._3Yf8b2v5oOD8Wqsxu04ar ._3cI5TXsFX3bvpR-7EBOtxq > ._3ydigb6zZAjJ0JCDgHwSYA /* play bar, Green: Play, Launch, Stream, Connect */ {
+			background: url("Grain.png"), var(--en-core);
+			box-shadow: var(--en-halo-glow);
+			color: var(--en-on-accent);
+		}
+		& ._3Yf8b2v5oOD8Wqsxu04ar ._3cI5TXsFX3bvpR-7EBOtxq > ._3ydigb6zZAjJ0JCDgHwSYA:hover {
+			filter: brightness(1.05);
+		}
+		& ._3Yf8b2v5oOD8Wqsxu04ar ._3cI5TXsFX3bvpR-7EBOtxq > ._3ydigb6zZAjJ0JCDgHwSYA:active {
+			box-shadow: none;
+			scale: .972;
+		}
+		& ._1FnJ6dPuknQFQ2RTpKTI16:not(._3cI5TXsFX3bvpR-7EBOtxq) > ._3ydigb6zZAjJ0JCDgHwSYA:has(> svg[viewBox="0 0 100 100"]) /* the Update icon has no class */ {
+			background: var(--en-accent);
+			box-shadow: none;
+			color: var(--en-on-accent);
+		}
+		& ._1FnJ6dPuknQFQ2RTpKTI16:not(._3cI5TXsFX3bvpR-7EBOtxq) > ._3ydigb6zZAjJ0JCDgHwSYA:has(> .SVGIcon_X_Line)::before {
+			content: "";
+			width: 9px;
+			height: 9px;
+			margin-inline-end: 10px;
+			border-radius: 50%;
+			background: var(--en-green);
+		}
+		& ._1FnJ6dPuknQFQ2RTpKTI16:not(._3cI5TXsFX3bvpR-7EBOtxq) > ._3ydigb6zZAjJ0JCDgHwSYA > .SVGIcon_X_Line {
+			display: none;
+		}
+		& ._1FnJ6dPuknQFQ2RTpKTI16._1Pb6PMh_3L5p5NzuUz0Pp9 > ._2AzIX5kl9k6JnxLfR5H4kX /* Disabled */ {
+			background: var(--en-film);
+			box-shadow: none;
+			color: var(--en-ink-muted);
+		}
+
+		/* Numbers */
+		& ._34lrt5-Fc3usZU6trA1P0- /* PlayBarLabel */ {
+			font-size: 12px;
+			text-transform: none;
+			letter-spacing: 0;
+			color: var(--en-ink-muted);
+		}
+		& ._2TYVGoD27ZMfjRirKQNLfk /* PlayBarDetailLabel */ {
+			--en-font: var(--en-font-display);
+			font-size: 20px;
+			font-weight: 700;
+			letter-spacing: -.02em;
+			line-height: 24px;
+			color: var(--en-ink);
+		}
+		& ._39RheXihcN6H2k2muQTjkI ._2TYVGoD27ZMfjRirKQNLfk {
+			font-size: 14px;
+			letter-spacing: -.01em;
+			line-height: 18px;
+		}
+		& ._1tIg-QIrwMNtCm7NcYADyi /* GameStatIcon */ {
+			color: var(--en-ink-muted);
+		}
+		& ._25YVDTaClw6Y2COPsU0UaV /* DetailsProgressContainer */ {
+			height: 6px;
+			border-radius: 3px;
+			background: var(--en-film-strong);
+		}
+		& ._25YVDTaClw6Y2COPsU0UaV > ._1FnTqlsi2_-TJf1d5apoS6 /* DetailsProgressBar */ {
+			border-radius: 3px;
+			background: var(--en-accent);
+		}
+		& ._16quGbk-i_9yE-tFyyOK8G /* AchievementProgressRow */ {
+			align-items: center;
+		}
+
+		/* Icon buttons */
+		& :is(._3qDWQGB0rtwM3qpXTb11Q-, ._2v1XDHrL4pTW4qCXaYUPG6) /* MenuButton, GameInfoButton */ {
+			border-radius: 10px;
+			background: var(--en-clay);
+			box-shadow: var(--en-clay-sm);
+			color: var(--en-ink-muted);
+		}
+		& :is(._3qDWQGB0rtwM3qpXTb11Q-, ._2v1XDHrL4pTW4qCXaYUPG6):hover {
+			color: var(--en-ink);
+		}
+		& :is(._3qDWQGB0rtwM3qpXTb11Q-:is(:active, .fyJia4DC2A-H5pIR9DD87), ._2v1XDHrL4pTW4qCXaYUPG6:active) /* MenuActive */ {
+			box-shadow: var(--en-clay-pressed);
+		}
+		& ._3qDWQGB0rtwM3qpXTb11Q- :is(svg, .zvLq1GUCH3yLuqv_TXBJ1) {
+			fill: currentColor;
+			color: inherit;
+		}
+		& ._2WaHZuAetbqENmqDthu3nl._2WaHZuAetbqENmqDthu3nl svg path /* Favorited */ {
+			fill: var(--en-accent-ink);
+			stroke: var(--en-accent-ink);
+		}
+		& ._1qG6xUlNu-qvdhpSxwed5 /* ClickablePlayBarItem */ {
+			border-radius: 10px;
+		}
+		& ._1qG6xUlNu-qvdhpSxwed5:hover {
+			background: var(--en-hover);
+		}
+
+		& ._1J21tLst5SEhBPkVRT53UV div /* ScrollToTopButton */ {
+			border-radius: 10px 10px 0 0;
+			background: var(--en-solid);
+			box-shadow: var(--en-lit-rim);
+			letter-spacing: 0;
+			text-transform: none;
+			color: var(--en-ink);
+		}
+		& ._1J21tLst5SEhBPkVRT53UV:hover {
+			filter: none;
+		}
+
+		/* What is under the info button */
+		& ._2jPMy2QZr8bWi6yrk5ZzHA /* Container */ {
+			border-radius: var(--en-r-lg);
+			background: var(--en-film);
+		}
+		& ._1FXWy2UilVZIppT-PetDWw /* GameInfoShadow */ {
+			display: none;
+		}
+		& :is(._3GkV1NVDKuXYTLyRt2Uirz, ._1vYL2q-91QLy-FBzntE7E5, ._1VoVzLPXjhlaguJLgO8htG) /* GameDescription, Label */ {
+			color: var(--en-ink-muted);
+		}
+
+		/* Links: text on the page */
+		& ._3-V8vjmrwuJM6Ws3tsjFJj ._31ptFGGMZrSQc5BCX1e5lm /* LinksSection */ {
+			background: none !important; /* Steam: !important */
+			box-shadow: none !important;
+			border-image: none;
+		}
+		& ._1b6LYWVijW-9E4YV0keDWZ /* Link */ {
+			border-radius: var(--en-r-sm);
+		}
+		& ._1b6LYWVijW-9E4YV0keDWZ:hover {
+			background: var(--en-hover);
+		}
+		& ._1b6LYWVijW-9E4YV0keDWZ ._2sNDjgK9EWiPLdNGkjun-w /* Text */ {
+			color: var(--en-ink-soft);
+		}
+
+		/* Sections: a flat list at the left, film cards at the right */
+		& ._1Q2q_tQ9_Eq8YdEHNAHS3F ._3i0kopAostOz2IDi9HqmeN /* SectionHeader LabelText */ {
+			--en-font: var(--en-font-display);
+			font-size: 17px;
+			font-weight: 700;
+			letter-spacing: -.01em;
+			text-transform: none;
+			color: var(--en-ink);
+		}
+		& ._1Q2q_tQ9_Eq8YdEHNAHS3F ._1SQ30LQnUhED7sXI79rmas /* Label */ {
+			height: auto;
+			line-height: 22px;
+		}
+		& ._1sZgBDTw5NH-yuVDZK1SUU ._31ptFGGMZrSQc5BCX1e5lm /* LeftColumn AppDetailsSectionContainer */ {
+			background: none;
+			box-shadow: none;
+		}
+		& ._2aor4XVOYzN1PBSREk0UbO :is(._3KfxIwlXEvum7FCD_AM2_t, ._31ptFGGMZrSQc5BCX1e5lm) /* RightColumn RightColumnSection */ {
+			overflow: hidden;
+			border-radius: var(--en-r-lg);
+			background: var(--en-film);
+			box-shadow: none;
+			border-color: transparent;
+			border-image: none;
+		}
+		/* Achievements: the base game in accent, its DLC in lavender */
+		& ._1SYKvWwSL8VCFp-KXZyjXf ._1i6AhxSEgz1FAUyiEt1Xsk /* ProgressRow, the track */ {
+			height: 6px;
+			margin-block: 2px;
+			border-radius: 3px;
+			background: var(--en-film-strong);
+		}
+		& ._1SYKvWwSL8VCFp-KXZyjXf ._3WOeX9PHv29FSw4EKlG77h /* Unlocked */ {
+			background: var(--en-accent);
+		}
+		& ._1SYKvWwSL8VCFp-KXZyjXf ._3WOeX9PHv29FSw4EKlG77h._2enJwIutXoVwW16Bbu6S6O /* DLC */ {
+			background: var(--en-lavender);
+		}
+		& ._3RNWlqbjgrjY8dgjfUoJvY > div /* GroupsSection */ {
+			border-radius: 10px;
+			background: var(--en-hover);
+			color: var(--en-ink-soft);
+		}
+		& ._3ca11X3AK6npLS3emMa5Lr /* UnachievedSection */ {
+			border-image: none;
+			border-color: transparent;
+		}
+		& :is(._14kZVEyaz7WX57N47z4Yr1, ._2H1MiFt6wMYuJDB8kZElFs, ._2PMlMbFfEmv1xThuy6Vgqv, .BDa6lbTAdR4RwtqgRNUnO, .uoFNFZ7Hs5cF1IjP2fvPw, ._2_WwnsAHFIrNtqmPP5HSYz, ._2QCkjbh7DpjfulLt-gMSxB, ._2gLHbXukQBdrIKhqEYVvOe) /* UnlockedLabelPercent, CardsLeft, BadgeLevel, PlayedForTime, Label, NoneTaken, InstructionText, Desc */ {
+			color: var(--en-ink-muted);
+		}
+		& ._2890MptFADbe-IUQFQ8L1O /* MoreInfoIconQuestionMark */ {
+			color: var(--en-ink-soft);
+		}
+		& ._38t1mljBjmJfqjpVzMT1CG /* Highlight */ {
+			background: none;
+			box-shadow: none;
+		}
+		& :is(.nTb1NqsRSnwl0UTOYn_JA, .yJLy7HDLJT44C1fcm6lPI ._39Y01uSRcLiDg5DneTTR0m) /* SubsectionHeader, an achievement's Name */ {
+			font-weight: 500;
+			color: var(--en-ink);
+		}
+		& ._1xGH4bGLz6sI7erzB8VWff._1xGH4bGLz6sI7erzB8VWff /* PlaytimeStatus */ {
+			color: var(--en-ink-muted) !important; /* Steam: gray !important */
+		}
+
+		/* "Would you recommend this game?" */
+		& :is(._3LE-6w1ItIAB4CKJFCa3Od, ._2SAb6geDpe6toA1GaP0GjH) /* ReviewContainer, RatingContainer */ {
+			background: none;
+		}
+		& ._3LE-6w1ItIAB4CKJFCa3Od {
+			border-radius: var(--en-r-lg);
+			background: var(--en-film);
+		}
+		& .qX4kNo6O0M-mYntdErKSJ /* Playtime */ {
+			font-weight: 400;
+			color: var(--en-ink-muted);
+		}
+		& .My1beniJXh9pXud8rxYLK /* RecommendGame */ {
+			font-weight: 500;
+			color: var(--en-ink);
+		}
+		& ._1kCN0pAntrcGCSmcc-vYdk /* ReviewThumbButton */ {
+			border-radius: 10px;
+			background: var(--en-clay);
+			box-shadow: var(--en-clay-sm);
+			color: var(--en-ink);
+		}
+		& ._1kCN0pAntrcGCSmcc-vYdk.Z3L6KGVxi4ZjGUzbYUjBC /* Selected */ {
+			background: var(--en-accent);
+			box-shadow: none;
+			color: var(--en-on-accent);
+		}
+		& ._1kCN0pAntrcGCSmcc-vYdk:not(.Z3L6KGVxi4ZjGUzbYUjBC):hover {
+			background: var(--en-clay);
+		}
+		& ._1kCN0pAntrcGCSmcc-vYdk span {
+			color: inherit;
+		}
+		& ._1kCN0pAntrcGCSmcc-vYdk ._2Jkk-4RGWzhce22lSnA9Em /* ThumbIcon */ {
+			fill: currentColor;
+		}
+
+		/* Activity */
+		& ._1sZgBDTw5NH-yuVDZK1SUU :is(.By7D93oEZkZtBeg23NDoR, ._3QRf-tp5VddAF00vWY5Gn8) /* LeftColumn: PartnerEventMediumImage, PartnerEventTextOnly */ {
+			border-color: transparent;
+			border-image: none;
+			border-radius: var(--en-r-lg);
+			background: none;
+			box-shadow: none;
+		}
+		& ._19LfMT7PFWg2xHOqNjR99q /* AppActivityDate */ {
+			font-size: 13px;
+			color: var(--en-ink-muted);
+		}
+		& ._3pcPRPvuGH7hEM33zLknZO /* Rule */ {
+			display: none;
+		}
+		& .NEMXhMlqXOCJwfgWlHXhT /* the box around an event */ {
+			background: none;
+			box-shadow: none;
+		}
+		& ._3Nxqyyt2ilotu5ci553y82 > span:not(._1t1iyV4uBG9M9tTM7rCFNu) /* SpanEvent, not the ActorName */ {
+			color: var(--en-ink-soft);
+		}
+		& ._1t1iyV4uBG9M9tTM7rCFNu.online .nOdcT-MoOaXGePXLyPe0H {
+			color: var(--status-online);
+		}
+		& ._3xi-HLpFVHaakihoqhQ_6C /* PartnerEventFeatured */ {
+			border-color: transparent;
+			border-image: none;
+			background: none;
+			box-shadow: none;
+		}
+		& ._1WdC0YUP8FT0dYWZ-QIVZL /* PartnerEventFeaturedHeader */ {
+			background: none;
+			font-weight: 600;
+			text-transform: none;
+			letter-spacing: 0;
+			color: var(--en-accent-ink);
+		}
+		& ._1HZy7BvOZuPT8feUwadL4W /* PartnerEventMediumImage_Container */ {
+			border-radius: var(--en-r-lg);
+			background: none;
+			box-shadow: none;
+		}
+		& ._1HZy7BvOZuPT8feUwadL4W:hover {
+			background: var(--en-hover);
+		}
+		& .VytJzt3Z_t6332-n24Yrc /* PartnerEventMediumImage_Image */ {
+			border-radius: var(--en-r-md);
+		}
+		& ._1gljEIuhbsQpFCWuVhdKTJ /* PartnerEventMediumImage_Title */ {
+			font-weight: 600;
+			color: var(--en-ink);
+		}
+		& :is(.Ru7OBQzSxqIo3jIsbtV9g, ._1ujzuoxGhLunHZQqHAqRgg div) /* Summary, PartnerEventType */ {
+			color: var(--en-ink-muted);
+		}
+		& :is(.bACIuqv-b_9TztCczFK19, ._2JSyABqFEh-v_dwaTnBydR) /* EmoticonButton, PostButton */ {
+			border-radius: 10px;
+			background: var(--en-clay);
+			box-shadow: var(--en-clay-sm);
+		}
+		& ._3jvEkfXhmZjvEbkpEv5EsH /* its Label */ {
+			color: var(--en-ink-muted);
+		}
+	}
+}
