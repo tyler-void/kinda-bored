@@ -1,0 +1,81 @@
+/* Enhalation | Accent: one colour, from the system, thin: selected, on, focused. One lamp: Play
+   Text on it is always #11111b, white on a light accent is hard to read */
+
+@container style(--nk-look: enhalation) and style(--en: on) {
+	/* My messages, the others' */
+	.chatWindow .ChatMessageBlock > .msg.isCurrentUser.isCurrentUser {
+		background: var(--en-bubble);
+	}
+	.chatWindow .ChatMessageBlock > .msg:not(.isCurrentUser) {
+		background: #313244;
+	}
+	.chatWindow .msg.isCurrentUser > .nk-msg-time.nk-msg-time,
+	.chatWindow .msg > .nk-msg-time {
+		color: var(--en-ink-muted);
+	}
+	.chatWindow .msgText a {
+		color: var(--en-accent-ink);
+	}
+	.chatWindow .msg.timeDivision.new_messages {
+		color: var(--en-accent-ink);
+	}
+	.chatWindow .chatEntryControls .chatSubmitButton:not(.disabled) {
+		background: var(--en-accent);
+		color: var(--en-on-accent);
+	}
+	.chatWindow .chatEntryControls .chatSubmitButton:not(.disabled) svg * {
+		fill: var(--en-on-accent);
+	}
+	.chatWindow .msg .ChatMessageInvite.NoBGSplitInvite .inviteButton.inviteButton {
+		color: var(--en-on-accent);
+	}
+	#nk-reply-bar .nk-reply-name {
+		color: var(--en-accent-ink);
+	}
+
+	/* Unread counts stay red, with dark text (white on this red is 3.9:1) */
+	.rcp-list .rcp-meta .rcp-unread,
+	.friendlist .unreadMessageViolator {
+		background: var(--notification-color) !important;
+		color: var(--en-on-accent) !important;
+	}
+	.nk-friend-chat[data-nk-unread]::after,
+	.socialTabContainer > #recent-chats-tab-host[data-nk-unread]::after,
+	.chatWindow .ScrollToBottomButton > span[data-nk-count]::after,
+	.FriendsListChatSection .ChatRoomListGroupItem_header > .ChatUnreadMessageIndicator {
+		background: var(--notification-color);
+		color: var(--en-on-accent);
+	}
+
+	/* Steam's own messages at the top (updates): film, not a blue slab */
+	._2iJsgdTIX9Tj23rWnB7Q-c /* Alert */ {
+		border-radius: var(--en-r-lg);
+		background: var(--en-solid);
+		box-shadow: var(--en-glass-float), var(--en-lit-rim);
+	}
+	._2iJsgdTIX9Tj23rWnB7Q-c :is(._2EXJTyc69b45nXI4h3RknI, ._3om6pVKUdxdBkypYpSroHM) /* PrimaryMessage, PatchNotesLink */ {
+		color: var(--en-ink);
+	}
+	._2iJsgdTIX9Tj23rWnB7Q-c .SwtQX-CurM3HPVJ9DPI1V /* SecondaryMessage */ {
+		color: var(--en-ink-muted);
+	}
+	._2iJsgdTIX9Tj23rWnB7Q-c ._2ohOQgahhMYnIEfAQmv9B8 /* AlertButton */ {
+		border-radius: 10px;
+		background: var(--en-film-strong);
+		color: var(--en-ink);
+	}
+
+	/* The one lamp: Play */
+	button.DialogButton._DialogLayout._DialogLayout.GreenPlay {
+		background: url("Grain.png"), var(--en-core);
+		box-shadow: var(--en-halo-glow);
+		color: var(--en-on-accent);
+	}
+	button.DialogButton._DialogLayout._DialogLayout.GreenPlay {
+		border-radius: 10px;
+	}
+	button.DialogButton._DialogLayout._DialogLayout.GreenPlay:is(:hover, .gpfocus) {
+		color: var(--en-on-accent);
+		filter: brightness(1.05);
+	}
+}

@@ -2,6 +2,8 @@ Fork of [NEVKO-UI](https://github.com/dotFelixan/NEVKO-UI) by [dotFelixan](https
 
 This fork adds a **Pick a game** tab to the library home. Choose how long you have, and a genre or energy if you like, and it deals three cards: a game to keep playing, one you installed but never started, and a wild card. How long a sitting takes is guessed from Steam's store tags, or read from `Cache/picker.json` if you have one.
 
+It also has a second look, **Enhalation**: soft clay and glass in Catppuccin Mocha. It is on by default, *UI Personalization > Look* switches back to NEVKO. Its accent is your system's accent colour. On Linux, Millennium reports that as black until you pick a colour in its settings, so pick one there first.
+
 <p align="center">
   <a href="https://github.com/dotFelixan/NEVKO-UI/">
     <img src="https://github.com/dotFelixan/NEVKO-UI/blob/main/github/logo/newnevkologo.png?raw=true" alt="NEVKO-UI logo" width="140">
