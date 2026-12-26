@@ -109,6 +109,64 @@
 	margin-top: 28px;
 }
 
+.nk-picker-choices {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin-top: 10px;
+}
+
+.nk-picker-label {
+	min-width: 52px;
+	font-size: 13px;
+	color: #a3adb8;
+}
+
+.nk-picker-page .nk-picker-choices .nk-picker-criterion {
+	padding: 4px 10px;
+	font-size: 12px;
+}
+
+/* The three dealt */
+.nk-picker-hand {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 220px));
+	gap: 24px;
+	margin-top: 20px;
+}
+
+.nk-picker-hand .nk-picker-name {
+	font-size: 15px;
+	font-weight: 500;
+	color: #fff;
+}
+
+.nk-picker-actions {
+	display: flex;
+	gap: 8px;
+	margin-top: 20px;
+}
+
+.nk-picker-page .nk-picker-deal {
+	padding: 9px 20px;
+	border-radius: var(--button-radius, 4px);
+	background: var(--SystemAccentColor, #1a9fff);
+	font-size: 14px;
+	font-weight: 500;
+	color: #fff;
+}
+
+.nk-picker-page .nk-picker-deal:hover {
+	filter: brightness(1.12);
+}
+
+.nk-picker-page .nk-picker-deal:disabled {
+	opacity: 0.4;
+	cursor: default;
+	filter: none;
+}
+
 /* Games */
 .nk-picker-section {
 	margin: 28px 0 12px;

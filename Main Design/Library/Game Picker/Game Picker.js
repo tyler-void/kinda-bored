@@ -1,23 +1,32 @@
-// Library home: "Pick a game" tab, your games by how long one sitting takes: a few rounds, one run, an evening, a long session
-// Everything comes from Steam's own data (window.opener). Styles: Game Picker.css
+// Library home: "Pick a game" tab. Choose how long you have, get three games dealt
 //
-// A game in the wrong place: add its appid to BY_HAND. A new criterion is one more entry in CRITERIA
+// What a game is like comes from Cache/picker.json, written by the gamelog project (sitting in minutes, genre, energy).
+// A game that is not in it, or no file at all: a guess from Steam's store tags. The rest is Steam's own data
+// (window.opener). Styles: Game Picker.css
 
 ;(() => {
   "use strict"
 
-  const CRITERION_KEY = "nevko-picker-criterion"
+  // Address of the theme folder: this script is loaded from it
+  const THEME_SCRIPT = document.currentScript?.src
+    || [...document.scripts].map(script => script.src).find(src => /\/themes\/[^/]+\/.*Game(%20|\+| )Picker\.js/.test(src)) || ""
+  const THEME_URL = THEME_SCRIPT.match(/^.*\/themes\/[^/]+\//)?.[0] || ""
+  const PICKER_FILE = "Cache/picker.json"
+
+  const TIME_KEY = "nevko-picker-criterion"
+  const GENRE_KEY = "nevko-picker-genre"
+  const ENERGY_KEY = "nevko-picker-energy"
   const INSTALLED_KEY = "nevko-picker-installed"
+  const HAND = 3 // cards dealt
   const CHECK_EVERY = 1000 // ms
   const HOUR = 60
 
 
-  // How long one sitting takes
+  // How long one sitting takes, guessed from tags
 
   const [QUICK, RUN, EVENING, LONG] = [0, 1, 2, 3]
 
-  // Steam does not know this, so it is an estimate from the store tags: [weight, tag numbers]. Numbers are the same in
-  // every language
+  // [weight, tag numbers]. Numbers are the same in every language
   const QUICK_TAGS = [
     [4, [6621, 1665, 1752, 7178]], // Pinball, Match 3, Rhythm, Party Game
     [3, [5154, 8093, 13070, 1743, 4736, 6506, 5390, 1674]], // Score Attack, Minigames, Solitaire, Fighting, 2D Fighter, 3D Fighter, Time Attack, Typing
@@ -75,7 +84,7 @@
 
   const score = (tags, table) => table.reduce((sum, [weight, ids]) => sum + weight * ids.filter(id => tags.has(id)).length, 0)
 
-  function sitting(id, tags) {
+  function guessLength(id, tags) {
     if (id in BY_HAND) return BY_HAND[id]
     const quick = score(tags, QUICK_TAGS), run = score(tags, RUN_TAGS), long = score(tags, LONG_TAGS)
     if (run >= 5 && run >= quick && run + 1 >= long) return RUN // roguelikes often carry an RPG tag too
@@ -84,32 +93,42 @@
   }
 
 
-  // Criteria
+  // Choices
 
   const NOT_A_GAME = [87, 8013] // Utilities, Software
   const STARTED = 30 // minutes played, less is only a look
 
+  // The index is the length: QUICK, RUN, EVENING, LONG. upTo: minutes of one sitting
+  const TIMES = [
+    { id: "quick", name: "Quick rounds", time: "5\u201315 min", upTo: 15, hint: "A few rounds, songs or races, and you can stop after any of them." },
+    { id: "run", name: "One run", time: "20\u201340 min", upTo: 40, hint: "One run or match from start to end." },
+    { id: "evening", name: "An evening", time: "45\u201390 min", upTo: 90, hint: "A level, a chapter or a few missions." },
+    { id: "long", name: "Long session", time: "2 h or more", upTo: Infinity, hint: "Worlds to get lost in. Best with a free evening." },
+  ]
+  const GENRES = {
+    action: "Action", arcade: "Arcade", fps: "Shooter", horror: "Horror", narrative: "Story", openworld: "Open world", party: "Party", platformer: "Platformer",
+    puzzle: "Puzzle", racing: "Racing", rhythm: "Rhythm", roguelike: "Roguelike", rpg: "RPG", sim: "Sim", strategy: "Strategy", survival: "Survival",
+  }
+  const ENERGIES = { chill: "Chill", mid: "Medium", sweat: "Sweaty" }
+
   // Started games: the last played first. The others: the best reviewed first
   const byInterest = (a, b) => b.last - a.last || b.review - a.review || a.name.localeCompare(b.name)
-  const ofLength = length => ({
-    sections: ["Keep playing", "Not started yet"],
-    section: game => (game.sitting !== length ? -1 : game.played >= STARTED ? 0 : 1),
-    sort: byInterest,
-  })
-
-  // game: { id, name, sitting, played (minutes), last (0 until started), review, tags, installed }
-  // section(game): index in sections, or -1 to leave the game out
-  const CRITERIA = [
-    { id: "quick", name: "Quick rounds", time: "5–20 min", hint: "A few rounds, songs or races, and you can stop after any of them.", ...ofLength(QUICK) },
-    { id: "run", name: "One run", time: "30–60 min", hint: "One run or match from start to end, like Risk of Rain 2 or Slay the Spire.", ...ofLength(RUN) },
-    { id: "evening", name: "An evening", time: "1–2 h", hint: "A level, a chapter or a few missions.", ...ofLength(EVENING) },
-    { id: "long", name: "Long session", time: "3 h or more", hint: "Worlds to get lost in, like Red Dead Redemption 2. Best with a free day.", ...ofLength(LONG) },
-  ]
 
 
   // Steam's data
 
   const shared = window.opener
+
+  let facts = {} // appid -> { sitting, genre, energy, social, skip }, skip: a tool or another edition of a game you have
+  async function loadFacts() {
+    try {
+      const response = await fetch(`${THEME_URL}${PICKER_FILE}?${Date.now()}`, { cache: "no-store" })
+      facts = response.ok ? (await response.json()).games || {} : {}
+    } catch (error) {
+      facts = {}
+      console.warn(`[NEVKO] Game Picker: ${PICKER_FILE} is not read, tags are used`, error)
+    }
+  }
 
   // The list behind Steam's own "All Games" shelf, without what you have hidden
   const libraryApps = () => shared.collectionStore?.allGamesCollection?.visibleApps || []
@@ -119,13 +138,17 @@
     for (const app of libraryApps()) {
       if (app.BIsShortcut?.()) continue
       const tags = new Set(app.store_tag || [])
-      if (!(app.appid in BY_HAND) && NOT_A_GAME.some(tag => tags.has(tag))) continue
+      const fact = facts[app.appid]
+      if (fact ? fact.skip : !(app.appid in BY_HAND) && NOT_A_GAME.some(tag => tags.has(tag))) continue
       const played = app.minutes_playtime_forever || 0
       games.push({
-        app, tags, played,
+        app, played,
         id: app.appid,
         name: app.display_name || String(app.appid),
-        sitting: sitting(app.appid, tags),
+        length: fact ? TIMES.findIndex(time => fact.sitting <= time.upTo) : guessLength(app.appid, tags),
+        sitting: fact?.sitting,
+        genre: fact?.genre,
+        energy: fact?.energy,
         last: played >= STARTED ? app.rt_last_time_played || 0 : 0,
         review: app.review_percentage || 0,
         installed: !!app.local_per_client_data?.installed,
@@ -164,7 +187,7 @@
     return `${hours < 10 ? Math.round(hours * 10) / 10 : Math.round(hours)} h`
   }
 
-  const detail = game => (game.played ? `${duration(game.played)} played` : "Not played yet")
+  const detail = game => [game.sitting && `${game.sitting} min`, game.played ? `${duration(game.played)} played` : "Not played yet"].filter(Boolean).join(" \u00b7 ")
 
   function card(game) {
     const el = make("button", "nk-picker-card")
@@ -172,6 +195,7 @@
     el.title = [
       game.name,
       detail(game),
+      [GENRES[game.genre], ENERGIES[game.energy]].filter(Boolean).join(", "),
       game.review ? `Reviews: ${game.review}% positive` : "",
     ].filter(Boolean).join("\n")
 
@@ -193,22 +217,68 @@
     return el
   }
 
-  const chosen = () => CRITERIA.find(criterion => criterion.id === localStorage.getItem(CRITERION_KEY)) || CRITERIA[0]
+  const chosen = () => Math.max(0, TIMES.findIndex(time => time.id === localStorage.getItem(TIME_KEY)))
+  const chosenIn = (key, list) => { const id = localStorage.getItem(key); return id in list ? id : "" }
   const installedOnly = () => localStorage.getItem(INSTALLED_KEY) === "1"
 
-  function fill(page) {
-    const criterion = chosen()
+  function chip(name, pressed, onClick) {
+    const button = make("button", "nk-picker-criterion", name)
+    button.type = "button"
+    button.setAttribute("aria-pressed", String(pressed))
+    button.addEventListener("click", onClick)
+    return button
+  }
+
+  // One row of optional choices, "Any" first. Only what the games at hand have
+  function choices(page, label, key, list, games, field) {
+    const now = chosenIn(key, list)
+    const ids = Object.keys(list).filter(id => id === now || games.some(game => game[field] === id))
+    const row = make("div", "nk-picker-choices")
+    row.setAttribute("role", "group")
+    row.setAttribute("aria-label", label)
+    row.append(make("span", "nk-picker-label", label))
+    for (const id of ["", ...ids]) {
+      row.append(chip(id ? list[id] : "Any", id === now, () => { localStorage.setItem(key, id); fill(page) }))
+    }
+    return row
+  }
+
+  let showAll = false
+  let deck = { of: "", rest: [], hand: [] } // of: the choices it was shuffled for
+
+  // Nobody comes back before every game was dealt once
+  function deal(games, of, again) {
+    if (deck.of !== of) deck = { of, rest: [], hand: [] }
+    const here = new Map(games.map(game => [game.id, game]))
+    const kept = deck.hand.filter(id => here.has(id))
+    if (again || kept.length < Math.min(HAND, games.length)) {
+      const hand = again ? [] : kept
+      while (hand.length < Math.min(HAND, games.length)) {
+        if (!deck.rest.length) {
+          deck.rest = [...here.keys()]
+          for (let i = deck.rest.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [deck.rest[i], deck.rest[j]] = [deck.rest[j], deck.rest[i]]
+          }
+        }
+        const id = deck.rest.pop()
+        if (here.has(id) && !hand.includes(id)) hand.push(id)
+      }
+      deck.hand = hand
+    }
+    return deck.hand.map(id => here.get(id))
+  }
+
+  function fill(page, again = false) {
+    const length = chosen()
     page.textContent = ""
 
     const bar = make("div", "nk-picker-criteria")
-    for (const item of CRITERIA) {
-      const button = make("button", "nk-picker-criterion", item.name)
-      button.type = "button"
-      if (item.time) button.append(make("span", "nk-picker-time", item.time))
-      button.setAttribute("aria-pressed", String(item === criterion))
-      button.addEventListener("click", () => { localStorage.setItem(CRITERION_KEY, item.id); fill(page) })
+    TIMES.forEach((time, index) => {
+      const button = chip(time.name, index === length, () => { localStorage.setItem(TIME_KEY, time.id); fill(page) })
+      button.append(make("span", "nk-picker-time", time.time))
       bar.append(button)
-    }
+    })
     const label = make("label", "nk-picker-filter")
     const box = make("input")
     box.type = "checkbox"
@@ -216,22 +286,39 @@
     box.addEventListener("change", () => { localStorage.setItem(INSTALLED_KEY, box.checked ? "1" : "0"); fill(page) })
     label.append(box, "Installed only")
     bar.append(label)
-    page.append(bar, make("p", "nk-picker-hint", criterion.hint))
+    page.append(bar)
 
-    const games = readGames().filter(game => !installedOnly() || game.installed)
-    const groups = criterion.sections.map(() => [])
-    for (const game of games) groups[criterion.section(game)]?.push(game)
+    const fitting = readGames().filter(game => game.length === length && (!installedOnly() || game.installed))
+    if (Object.keys(facts).length) {
+      page.append(choices(page, "Genre", GENRE_KEY, GENRES, fitting, "genre"), choices(page, "Energy", ENERGY_KEY, ENERGIES, fitting, "energy"))
+    }
+    const genre = Object.keys(facts).length ? chosenIn(GENRE_KEY, GENRES) : ""
+    const energy = Object.keys(facts).length ? chosenIn(ENERGY_KEY, ENERGIES) : ""
+    const games = fitting.filter(game => (!genre || game.genre === genre) && (!energy || game.energy === energy))
+    page.append(make("p", "nk-picker-hint", TIMES[length].hint))
+    if (!games.length) { page.append(make("p", "nk-picker-note", "No games fit here. Try another genre or energy.")); return }
 
-    groups.forEach((group, index) => {
-      if (!group.length) return
-      const head = make("h2", "nk-picker-section", criterion.sections[index])
+    const hand = make("div", "nk-picker-hand")
+    hand.append(...deal(games, [length, genre, energy, installedOnly()].join(), again).map(card))
+    const actions = make("div", "nk-picker-actions")
+    const next = make("button", "nk-picker-deal", "Deal again")
+    next.type = "button"
+    next.disabled = games.length <= HAND
+    next.addEventListener("click", () => { fill(page, true); page.querySelector(".nk-picker-deal")?.focus() })
+    const all = chip(showAll ? "Hide the list" : `Show all ${games.length}`, showAll, () => { showAll = !showAll; fill(page) })
+    all.classList.add("nk-picker-all")
+    actions.append(next, all)
+    page.append(hand, actions)
+    if (!showAll) return
+
+    for (const [name, group] of [["Keep playing", games.filter(game => game.played >= STARTED)], ["Not started yet", games.filter(game => game.played < STARTED)]]) {
+      if (!group.length) continue
+      const head = make("h2", "nk-picker-section", name)
       head.append(make("span", "nk-picker-count", String(group.length)))
       const grid = make("div", "nk-picker-grid")
-      grid.append(...group.sort(criterion.sort).map(card))
+      grid.append(...group.sort(byInterest).map(card))
       page.append(head, grid)
-    })
-
-    if (!groups.some(group => group.length)) page.append(make("p", "nk-picker-note", "No games fit here."))
+    }
   }
 
 
@@ -266,13 +353,16 @@
 
   let home = null // { scroll, tabs, page, count }
 
-  function show(open) {
+  async function show(open) {
     const { scroll, tabs, page } = home
     scroll.toggleAttribute("data-nk-picker-open", open)
     tabs.querySelectorAll("button").forEach((button, index) => button.setAttribute("aria-selected", String(open === (index === 1))))
     page.textContent = ""
     if (!open) return
     scroll.scrollTop = 0
+    showAll = false
+    await loadFacts() // read every time: gamelog may have written it since
+    if (!scroll.hasAttribute("data-nk-picker-open")) return
     home.count = libraryApps().length
     fill(page)
   }

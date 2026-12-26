@@ -8,7 +8,7 @@
 
   "github": {
     "owner": "tyler-void",
-    "repo_name": "NEVKO-UI"
+    "repo_name": "kinda-bored"
   },
 
   "funding": { "boosty": "dotfelixan" },
@@ -404,7 +404,7 @@
     },
 
     "Game Picker": {
-      "description": "Adds a Pick a game tab to the library home, with your games sorted by how long one sitting takes: quick rounds, one run, an evening or a long session",
+      "description": "Adds a Pick a game tab to the library home, that deals you three games for the time you have: quick rounds, one run, an evening or a long session",
       "default": "yes",
       "tab": "UI Personalization",
       "section": "Library",
