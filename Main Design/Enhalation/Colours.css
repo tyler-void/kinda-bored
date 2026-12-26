@@ -1,0 +1,139 @@
+/* Enhalation | Colours and tokens (Catppuccin Mocha + the system's accent)
+   On body, not on :root: a style query can't match the root itself, and Rounding Sliders.js writes there with !important.
+   --en: on marks Steam's desktop windows, the other files ask for it: Big Picture and the overlay stay as they are */
+
+@container style(--nk-look: enhalation) {
+	:is(.MillenniumWindow_MainSteamWindow, .MillenniumWindow_FriendsList, .MillenniumWindow_FriendChatWindow, .MillenniumWindow_ContextMenu, .MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .ModalDialogPopup, .HoverPopup) > body {
+		--en: on;
+
+		/* Mocha */
+		--en-ground: #1e1e2e;
+		--en-ground-sunken: #181825;
+		--en-ground-deep: #11111b;
+		--en-ink: #cdd6f4;
+		--en-ink-soft: #bac2de;
+		--en-ink-muted: #a6adc8;
+		--en-line: #45475a;
+		--en-line-strong: #6c7086;
+		--en-thumb: #9399b2;
+		--en-on-accent: #11111b;
+		--en-green: #a6e3a1;
+		--en-red: #f38ba8;
+		--en-lavender: #b4befe;
+		--en-solid: #232334; /* menus and dialogs in a window of their own */
+
+		/* One accent, from the system */
+		--en-accent: var(--SystemAccentColor);
+		--en-accent-ink: color-mix(in oklab, var(--en-accent) 62%, #cdd6f4);
+		--en-halo-1: color-mix(in oklab, var(--en-accent) 82%, white);
+		--en-halo-2: color-mix(in oklab, var(--en-accent) 34%, #b4befe);
+		--en-film-colour: color-mix(in oklab, var(--en-accent) 30%, #cdd6f4);
+		--en-film: color-mix(in oklab, var(--en-film-colour) 8%, transparent);
+		--en-film-strong: color-mix(in oklab, var(--en-film-colour) 16%, transparent);
+		--en-hover: color-mix(in oklab, var(--en-ink) 8%, transparent);
+		--en-bubble: color-mix(in oklab, var(--en-accent) 20%, #1e1e2e);
+		--en-focus: 0 0 0 2px var(--en-ground), 0 0 0 4px var(--en-accent);
+		--en-bloom: 0 0 26px -4px color-mix(in oklab, var(--en-accent) 45%, transparent);
+		--en-core: linear-gradient(115deg, var(--en-halo-1), var(--en-halo-2) 50%, var(--en-halo-1));
+		--en-halo-glow: 0 10px 30px -8px color-mix(in oklab, var(--en-accent) 50%, transparent), 0 2px 12px -2px color-mix(in oklab, var(--en-halo-2) 40%, transparent);
+
+		/* Clay rises, glass floats */
+		--en-clay: linear-gradient(145deg, #232334, #1a1a28);
+		--en-clay-raised: -6px -6px 14px -2px #34354bb3, 7px 8px 16px -2px #08080de6, inset 1px 1px 0 #f5e0dc14, inset 0 0 0 #0000, inset 0 0 0 #0000;
+		--en-clay-lift: -8px -8px 20px -2px #34354bc2, 11px 12px 24px -4px #08080df2, inset 1px 1px 0 #f5e0dc1f, inset 0 0 0 #0000, inset 0 0 0 #0000;
+		--en-clay-pressed: 0 0 0 0 #0000, 0 0 0 0 #0000, inset 1px 1px 0 #0000, inset 5px 5px 11px #08080dd9, inset -4px -4px 10px #313244a6;
+		--en-clay-sm: -2px -2px 5px #34354ba6, 3px 3px 7px #08080dd9;
+		--en-glass: #232334eb;
+		--en-glass-blur: blur(36px) saturate(170%);
+		--en-lit-rim: inset 0 1px 0 #f5e0dc29;
+		--en-glass-float: 0 30px 60px -20px #08080de6, 0 12px 24px -12px #08080d99;
+
+		--en-r-sm: 9px;
+		--en-r-md: 13px;
+		--en-r-lg: 18px;
+		--en-r-xl: 28px;
+		--en-out: cubic-bezier(.16, 1, .3, 1);
+		--en-spring: cubic-bezier(.34, 1.56, .64, 1);
+		--en-exit: cubic-bezier(.5, 0, .75, 0);
+
+		/* The theme's own variables */
+		--main-background: #1e1e2e;
+		--secondary-background: #181825;
+		--quick-settings-background: #181825;
+		--section-header-background: #181825;
+		--context-menu-background: #232334;
+		--menu-background: #232334;
+		--menu-item-hover-background: #cdd6f4;
+		--tooltip-background: #232334;
+		--tooltip-text: #cdd6f4;
+		--tooltip-subtext: #a6adc8;
+		--text-bright-color: #cdd6f4;
+		--text-light-color: #cdd6f4;
+		--text-soft-color: #bac2de;
+		--text-muted-color: #a6adc8;
+		--icon-color: #a6adc8;
+		--rich-presence-details-color: #a6adc8;
+		--button-background: #31324480;
+		--button-background-disabled: #31324440;
+		--button-hover-background: #cdd6f417;
+		--settings-button-background: #31324480;
+		--settings-button-hover-background: #45475a;
+		--boosty-button-background: #232334;
+		--slider-track: var(--en-film-strong);
+		--slider-fill: var(--en-accent);
+		--slider-thumb: #cdd6f4;
+		--slider-marker: #9399b2;
+		--status-online: #89b4fa; /* blue, not to be mistaken for the accent */
+		--status-afk: #89b4fa99;
+		--status-playing: #a6e3a1;
+		--status-playing-afk: #a6e3a199;
+		--status-offline: #a6adc8;
+		--button-radius: 10px;
+		--message-radius: 14px;
+
+		color: var(--en-ink);
+	}
+	/* Menus and hover cards in a window of their own keep a clear window */
+	:is(.MillenniumWindow_MainSteamWindow, .MillenniumWindow_FriendsList, .MillenniumWindow_FriendChatWindow, .MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .ModalDialogPopup) > body {
+		background-color: #1e1e2e;
+	}
+}
+
+@container style(--nk-look: enhalation) and style(--en: on) {
+	/* Frame and content are told apart by tone, not by lines: header, sidebar and friends list are the deeper ground */
+	._3Z7VQ1IMk4E3HsHvrkLNgo, /* TopBar */
+	._2CmrnGY-Amtd83ScJkFvx2 /* URLBarReplacement */ {
+		--en-ground: #181825; /* the inner edge of the focus ring */
+		background: #181825 !important;
+		box-shadow: none;
+	}
+	._9sPoVBFyE_vE87mnZJ5aB,
+	.friendsListContainer {
+		--en-ground: #181825;
+	}
+	.friendsListContainer {
+		--main-background: #181825;
+		background: #181825;
+	}
+	/* The friends slide under the group chats: a hairline that fades at its ends */
+	.friendsListContainer .FriendsListChatSection {
+		background: linear-gradient(90deg, transparent, var(--en-line) 12% 88%, transparent) top / 100% 1px no-repeat, #181825;
+	}
+	/* Sidebar */
+	._9sPoVBFyE_vE87mnZJ5aB, /* LeftListSizableContainer */
+	._3x1HklzyDs4TEjACrRO2tB, /* Container */
+	._2TKEazUUS3TlniZfpc8OOe /* GameListHomeAndSearch */ {
+		background: var(--en-ground-sunken);
+		box-shadow: none;
+	}
+	._276E6ijBpjMA2_iTxNhhjc /* LibraryWindowDivider */ {
+		background: var(--en-ground-sunken);
+	}
+	/* Library */
+	._2Dd4T78PcCTUVgOtDGFY5j, /* AppDetailsTransitionGroup */
+	._3BFcmjAaMyP6GTPwc0VyWi, /* MainPanel */
+	._2Nq6ov7A1hGcHXVOXNt_OE /* AppDetailsMain */ {
+		background: var(--en-ground);
+		border-top-color: transparent;
+	}
+}
