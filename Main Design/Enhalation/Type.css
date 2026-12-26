@@ -1,0 +1,38 @@
+/* Enhalation | Type: Geist for the interface, Bricolage Grotesque for big headings, Steam's font for what they lack
+   Steam names its font on nearly 500 classes. An #id inside :not() weighs more than all of them, so one rule is
+   enough and nothing needs !important. To give something another face, set --en-font on it */
+
+@container style(--nk-look: enhalation) {
+	:is(.MillenniumWindow_MainSteamWindow, .MillenniumWindow_FriendsList, .MillenniumWindow_FriendChatWindow, .MillenniumWindow_ContextMenu, .MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .ModalDialogPopup, .HoverPopup) > body {
+		--en-font: "Geist", "Motiva Sans", "Motiva Sans fallback", Arial, Helvetica, sans-serif;
+		--en-font-display: "Bricolage Grotesque", "Geist", "Motiva Sans", Arial, sans-serif;
+		font-family: var(--en-font);
+	}
+}
+
+@container style(--nk-look: enhalation) and style(--en: on) {
+	:not(#en) {
+		font-family: var(--en-font);
+	}
+	/* Code, logs, connect addresses */
+	code,
+	pre,
+	._2ODaX8lO7DKLKke76c2Wya, /* Code */
+	._1I3OP84ayrCIMuBrCrkosi, /* CodeBlock */
+	._1fuML-ekRbTEzgzC597yGP, /* Console */
+	._10cIP7GfscH5OnFhy_eS2, /* DebugData */
+	._3dJOgqdCbYXx3miY7MIMkI /* QuickAccessConnectURL */ {
+		--en-font: "Roboto-Mono", "Roboto-Mono fallback", Consolas, monospace;
+	}
+	/* Emoji are pictures: the emoji fonts first */
+	.nk-emoji {
+		--en-font: "Segoe UI Emoji", "Noto Color Emoji", "Apple Color Emoji", sans-serif;
+	}
+	/* Geist's bold is darker than Motiva's: names and labels are fine at 600 */
+	.friendlistListContainer .friend .playerName,
+	.currentUserContainer .nOdcT-MoOaXGePXLyPe0H,
+	._3yD46y5pd3zOGR7CzKs0mC,
+	._7AlhCx3XGzBeIrQaCneUD:not(#en) ._19axKcqYRuaJ8vdYKYmtTQ {
+		font-weight: 600;
+	}
+}
