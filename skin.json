@@ -1205,6 +1205,10 @@
     {
       "MatchRegexString": "^.*$|.*",
       "TargetCss": "Main Design/Enhalation/Lists.css"
+    },
+    {
+      "MatchRegexString": "^.*$|.*",
+      "TargetCss": "Main Design/Enhalation/Glass.css"
     }
   ]
 }

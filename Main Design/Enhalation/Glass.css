@@ -1,0 +1,100 @@
+/* Enhalation | Glass: only what floats inside the main window. In a window of its own a menu is solid
+   Upstream's plaques stay as elements, they only lose their colour */
+
+@container style(--nk-look: enhalation) and style(--en: on) {
+	._2EstNjFIIZm_WUSKm5Wt7n._2EstNjFIIZm_WUSKm5Wt7n, /* menu */
+	._30wJO3MC4x-I1OWpy1TAeE._DialogInputContainer._DialogInputContainer /* DialogDropDownMenu */ {
+		--button-background: transparent;
+		--button-hover-background: var(--en-hover);
+		--button-radius: 14px; /* items: 14 - 2 */
+		--text-bright-color: var(--en-ink);
+		border: none;
+		border-radius: var(--en-r-lg);
+		background: var(--en-solid);
+		box-shadow: var(--en-lit-rim);
+		color: var(--en-ink);
+	}
+	._2EstNjFIIZm_WUSKm5Wt7n ._1n7Wloe5jZ6fSuvV18NNWI /* item */ {
+		color: var(--en-ink);
+	}
+	._2EstNjFIIZm_WUSKm5Wt7n ._1n7Wloe5jZ6fSuvV18NNWI:is(.disabled, .disabled:hover) {
+		color: var(--en-ink-muted);
+	}
+	._2EstNjFIIZm_WUSKm5Wt7n ._1n7Wloe5jZ6fSuvV18NNWI.menuChecked {
+		color: var(--en-accent-ink);
+	}
+	/* The main action in a menu (Play, Install): flat accent */
+	._2EstNjFIIZm_WUSKm5Wt7n ._1n7Wloe5jZ6fSuvV18NNWI.ContextMenuAction.ContextMenuAction {
+		border-radius: 12px;
+		background: var(--en-accent);
+		color: var(--en-on-accent);
+	}
+	._2EstNjFIIZm_WUSKm5Wt7n ._1n7Wloe5jZ6fSuvV18NNWI.ContextMenuAction.ContextMenuAction:hover {
+		background: var(--en-halo-1);
+		color: var(--en-on-accent);
+	}
+	._2EstNjFIIZm_WUSKm5Wt7n ._1n7Wloe5jZ6fSuvV18NNWI.ContextMenuAction.ContextMenuAction * {
+		color: inherit;
+	}
+	._2oAiZidGyUxL-hfupFDQ2m.DialogDropDownMenu_Item,
+	._30wJO3MC4x-I1OWpy1TAeE ._2oAiZidGyUxL-hfupFDQ2m /* DialogDropDownMenu_Item */ {
+		border-radius: 12px;
+		color: var(--en-ink);
+	}
+	._30wJO3MC4x-I1OWpy1TAeE ._2oAiZidGyUxL-hfupFDQ2m:is(:hover, :focus) {
+		background: var(--en-hover);
+	}
+	._1Sa12sphmVOOs0on58tDn7 /* DialogDropDownMenu_Separator */ {
+		background: transparent;
+		margin: 3px 0;
+	}
+	._30wJO3MC4x-I1OWpy1TAeE._DialogInputContainer._DialogInputContainer {
+		padding: 6px;
+	}
+	/* The holder around menus */
+	.PP7LM0Ow1K5qkR8WElLpt.PP7LM0Ow1K5qkR8WElLpt /* contextMenu */ {
+		border-radius: var(--en-r-lg);
+	}
+	.PP7LM0Ow1K5qkR8WElLpt.PP7LM0Ow1K5qkR8WElLpt:not(:has(> ._2EstNjFIIZm_WUSKm5Wt7n)) {
+		background: var(--en-solid);
+		box-shadow: var(--en-lit-rim);
+		padding: 6px;
+	}
+
+	/* Tooltips */
+	._2FxbHJzYoH024ko7zqcJOf, /* TextToolTip */
+	#nk-chats-tip,
+	#nk-party-tip {
+		border-radius: 12px;
+		padding: 7px 11px;
+		background: var(--en-solid) !important;
+		box-shadow: var(--en-lit-rim), 0 10px 24px -10px #08080dd9 !important;
+		color: var(--en-ink) !important;
+		text-shadow: none;
+	}
+
+	/* In the main window there is something behind them */
+	.MillenniumWindow_MainSteamWindow {
+		/* The glass is the holder: it fades in, and a child of something that fades can't see the page behind it */
+		& ._2EstNjFIIZm_WUSKm5Wt7n._2EstNjFIIZm_WUSKm5Wt7n {
+			background: transparent !important; /* upstream: var(--context-menu-background) !important */
+			box-shadow: none;
+		}
+		& .PP7LM0Ow1K5qkR8WElLpt.PP7LM0Ow1K5qkR8WElLpt:has(> ._2EstNjFIIZm_WUSKm5Wt7n) {
+			background: var(--en-glass) !important;
+			backdrop-filter: var(--en-glass-blur);
+			box-shadow: var(--en-glass-float), var(--en-lit-rim) !important;
+		}
+		& ._30wJO3MC4x-I1OWpy1TAeE._DialogInputContainer._DialogInputContainer,
+		& .PP7LM0Ow1K5qkR8WElLpt.PP7LM0Ow1K5qkR8WElLpt:not(:has(> ._2EstNjFIIZm_WUSKm5Wt7n)) {
+			background: var(--en-glass);
+			backdrop-filter: var(--en-glass-blur);
+			box-shadow: var(--en-glass-float), var(--en-lit-rim);
+		}
+		& ._2FxbHJzYoH024ko7zqcJOf {
+			background: var(--en-glass) !important;
+			backdrop-filter: var(--en-glass-blur);
+			box-shadow: var(--en-glass-float), var(--en-lit-rim) !important;
+		}
+	}
+}
