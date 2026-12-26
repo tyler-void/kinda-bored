@@ -47,45 +47,9 @@
     [1, [4231, 1742, 3810, 1662, 1702, 3834]], // Action RPG, Story Rich, Sandbox, Survival, Crafting, Exploration
   ]
 
-  // Where the tags are wrong, mostly games played in matches
-  const BY_HAND = {
-    252950: QUICK, // Rocket League®
-    714010: QUICK, // Aimlabs
-    730: RUN, // Counter-Strike 2
-    550: RUN, // Left 4 Dead 2
-    444200: RUN, // World of Tanks Blitz
-    1407200: RUN, // World of Tanks
-    236390: RUN, // War Thunder
-    1238860: RUN, // Battlefield 4™
-    1238840: RUN, // Battlefield™ 1
-    1824220: RUN, // Chivalry 2
-    410900: RUN, // Forts
-    3241660: RUN, // R.E.P.O.
-    3527290: RUN, // PEAK
-    686060: RUN, // Mewgenics
-    2622380: RUN, // ELDEN RING NIGHTREIGN
-    945360: RUN, // Among Us
-    686810: RUN, // Hell Let Loose
-    1361210: RUN, // Warhammer 40,000: Darktide
-    552500: RUN, // Warhammer: Vermintide 2
-    1144200: RUN, // Ready or Not
-    3097560: RUN, // Liar's Bar
-    394310: EVENING, // Punch Club
-    1868140: EVENING, // DAVE THE DIVER
-    383870: EVENING, // Firewatch
-    1671210: EVENING, // DELTARUNE
-    12210: LONG, // Grand Theft Auto IV: The Complete Edition
-    3240220: LONG, // Grand Theft Auto V Enhanced
-    1172620: LONG, // Sea of Thieves: 2026 Edition
-    230410: LONG, // Warframe
-    1328670: LONG, // Mass Effect™ Legendary Edition
-    219990: LONG, // Grim Dawn
-  }
-
   const score = (tags, table) => table.reduce((sum, [weight, ids]) => sum + weight * ids.filter(id => tags.has(id)).length, 0)
 
-  function guessLength(id, tags) {
-    if (id in BY_HAND) return BY_HAND[id]
+  function guessLength(tags) {
     const quick = score(tags, QUICK_TAGS), run = score(tags, RUN_TAGS), long = score(tags, LONG_TAGS)
     if (run >= 5 && run >= quick && run + 1 >= long) return RUN // roguelikes often carry an RPG tag too
     if (quick >= 5 && quick >= long) return QUICK
@@ -109,6 +73,8 @@
     action: "Action", arcade: "Arcade", fps: "Shooter", horror: "Horror", narrative: "Story", openworld: "Open world", party: "Party", platformer: "Platformer",
     puzzle: "Puzzle", racing: "Racing", rhythm: "Rhythm", roguelike: "Roguelike", rpg: "RPG", sim: "Sim", strategy: "Strategy", survival: "Survival",
   }
+  // A long session is also good for these when one sitting is an hour or more. They stay in An evening too
+  const LONG_TOO = ["openworld", "rpg", "survival", "sim", "strategy"]
   const ENERGIES = { chill: "Chill", mid: "Medium", sweat: "Sweaty" }
 
   // Started games: the last played first. The others: the best reviewed first
@@ -139,13 +105,14 @@
       if (app.BIsShortcut?.()) continue
       const tags = new Set(app.store_tag || [])
       const fact = facts[app.appid]
-      if (fact ? fact.skip : !(app.appid in BY_HAND) && NOT_A_GAME.some(tag => tags.has(tag))) continue
+      if (fact ? fact.skip : NOT_A_GAME.some(tag => tags.has(tag))) continue
       const played = app.minutes_playtime_forever || 0
       games.push({
         app, played,
         id: app.appid,
         name: app.display_name || String(app.appid),
-        length: fact ? TIMES.findIndex(time => fact.sitting <= time.upTo) : guessLength(app.appid, tags),
+        longToo: !!fact && fact.sitting >= 60 && LONG_TOO.includes(fact.genre),
+        length: fact ? TIMES.findIndex(time => fact.sitting <= time.upTo) : guessLength(tags),
         sitting: fact?.sitting,
         genre: fact?.genre,
         energy: fact?.energy,
@@ -189,7 +156,7 @@
 
   const detail = game => [game.sitting && `${game.sitting} min`, game.played ? `${duration(game.played)} played` : "Not played yet"].filter(Boolean).join(" \u00b7 ")
 
-  function card(game) {
+  function card(game, role) {
     const el = make("button", "nk-picker-card")
     el.type = "button"
     el.title = [
@@ -212,6 +179,7 @@
     }
     if (game.installed) cover.append(make("span", "nk-picker-installed", "Installed"))
 
+    if (role) el.append(make("span", "nk-picker-role", role))
     el.append(cover, make("span", "nk-picker-name", game.name), make("span", "nk-picker-detail", detail(game)))
     el.addEventListener("click", () => openGame(game.id))
     return el
@@ -244,29 +212,47 @@
   }
 
   let showAll = false
-  let deck = { of: "", rest: [], hand: [] } // of: the choices it was shuffled for
+  const ROLES = { started: "Keep playing", installed: "Installed, never started", wild: "Wild card" }
+  const roleOf = game => (game.played >= STARTED ? "started" : game.installed ? "installed" : "wild")
+  let deck = { of: "", piles: {}, hand: [] } // of: the choices it was dealt for. hand: [{ id, role }]
 
-  // Nobody comes back before every game was dealt once
-  function deal(games, of, again) {
-    if (deck.of !== of) deck = { of, rest: [], hand: [] }
-    const here = new Map(games.map(game => [game.id, game]))
-    const kept = deck.hand.filter(id => here.has(id))
-    if (again || kept.length < Math.min(HAND, games.length)) {
-      const hand = again ? [] : kept
-      while (hand.length < Math.min(HAND, games.length)) {
-        if (!deck.rest.length) {
-          deck.rest = [...here.keys()]
-          for (let i = deck.rest.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [deck.rest[i], deck.rest[j]] = [deck.rest[j], deck.rest[i]]
-          }
-        }
-        const id = deck.rest.pop()
-        if (here.has(id) && !hand.includes(id)) hand.push(id)
-      }
-      deck.hand = hand
+  function shuffle(list) {
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]]
     }
-    return deck.hand.map(id => here.get(id))
+    return list
+  }
+
+  // The next game of a role that is not on the table. A pile is dealt to its end before it starts again: started games
+  // the last played first, the others shuffled
+  function draw(role, games, taken) {
+    const mine = games.filter(game => roleOf(game) === role)
+    const free = new Set(mine.filter(game => !taken.has(game.id)).map(game => game.id))
+    if (!free.size) return null
+    for (;;) {
+      if (!deck.piles[role]?.length) deck.piles[role] = role === "started" ? mine.sort(byInterest).map(game => game.id) : shuffle(mine.map(game => game.id))
+      const id = deck.piles[role].shift()
+      if (free.has(id)) return id
+    }
+  }
+
+  // One card of every role. No game for a role: another wild card, from the other piles when the wild one is empty
+  function deal(games, of, again) {
+    if (deck.of !== of) deck = { of, piles: {}, hand: [] }
+    const here = new Map(games.map(game => [game.id, game]))
+    const hand = again ? [] : deck.hand.filter(({ id }) => here.has(id))
+    const taken = new Set(hand.map(({ id }) => id))
+    const put = (role, id) => { if (id) { hand.push({ id, role }); taken.add(id) } }
+    for (const role of ["started", "installed"]) {
+      if (hand.length < HAND && !hand.some(dealt => dealt.role === role)) put(role, draw(role, games, taken))
+    }
+    while (hand.length < Math.min(HAND, games.length)) {
+      put("wild", ["wild", "installed", "started"].reduce((id, role) => id ?? draw(role, games, taken), null))
+    }
+    const order = Object.keys(ROLES)
+    deck.hand = hand.sort((a, b) => order.indexOf(a.role) - order.indexOf(b.role))
+    return deck.hand.map(({ id, role }) => ({ game: here.get(id), role }))
   }
 
   function fill(page, again = false) {
@@ -288,7 +274,7 @@
     bar.append(label)
     page.append(bar)
 
-    const fitting = readGames().filter(game => game.length === length && (!installedOnly() || game.installed))
+    const fitting = readGames().filter(game => (game.length === length || (length === LONG && game.longToo)) && (!installedOnly() || game.installed))
     if (Object.keys(facts).length) {
       page.append(choices(page, "Genre", GENRE_KEY, GENRES, fitting, "genre"), choices(page, "Energy", ENERGY_KEY, ENERGIES, fitting, "energy"))
     }
@@ -299,7 +285,7 @@
     if (!games.length) { page.append(make("p", "nk-picker-note", "No games fit here. Try another genre or energy.")); return }
 
     const hand = make("div", "nk-picker-hand")
-    hand.append(...deal(games, [length, genre, energy, installedOnly()].join(), again).map(card))
+    hand.append(...deal(games, [length, genre, energy, installedOnly()].join(), again).map(({ game, role }) => card(game, ROLES[role])))
     const actions = make("div", "nk-picker-actions")
     const next = make("button", "nk-picker-deal", "Deal again")
     next.type = "button"
@@ -316,7 +302,7 @@
       const head = make("h2", "nk-picker-section", name)
       head.append(make("span", "nk-picker-count", String(group.length)))
       const grid = make("div", "nk-picker-grid")
-      grid.append(...group.sort(byInterest).map(card))
+      grid.append(...group.sort(byInterest).map(game => card(game)))
       page.append(head, grid)
     }
   }
