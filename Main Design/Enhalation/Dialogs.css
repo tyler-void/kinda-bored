@@ -1,0 +1,152 @@
+/* Enhalation | Dialogs and notifications: glass in the main window, solid in a window of their own */
+
+@container style(--nk-look: enhalation) and style(--en: on) {
+	:is(body, #en) {
+		& .ModalPosition_TopBar /* the blue line */ {
+			display: none;
+		}
+	}
+
+	/* A dialog, wherever it is. Settings and Properties are pages, not dialogs */
+	:is(.ModalPosition, #en):not(:has(._2sssIwe0duyIrFvat2oXzH)) {
+		& :is(.DialogContent, .DialogContentTransition) {
+			background: none;
+		}
+		& .DialogHeader {
+			--en-font: var(--en-font-display);
+			font-size: 28px;
+			font-weight: 700;
+			letter-spacing: -.025em;
+			line-height: 34px;
+			text-transform: none;
+			color: var(--en-ink);
+		}
+		& :is(.DialogBody, .DialogBodyText) {
+			color: var(--en-ink-soft);
+		}
+		& .DialogContent_InnerWidth /* it scrolls and would cut the focus ring of a field */ {
+			margin-inline: -5px;
+			padding-inline: 5px;
+		}
+		& :is(._2sEmBD0BnXW-eo2PlLcaLV, ._2Nmi6ONpGvLOgRE87Ky2MA) /* InfoExample, DialogBodyText */ {
+			color: var(--en-ink-soft);
+		}
+		/* No clay on glass */
+		& .DialogButton:not(.Primary, .GreenPlay) {
+			background: var(--en-film-strong);
+			box-shadow: var(--en-lit-rim);
+		}
+		& .DialogButton:not(.Primary, .GreenPlay):enabled:hover {
+			background: color-mix(in oklab, var(--en-film-colour) 24%, transparent);
+			box-shadow: var(--en-lit-rim);
+		}
+		& .DialogButton:not(.Primary, .GreenPlay):disabled {
+			box-shadow: none;
+		}
+	}
+	:is(.ModalPosition.Destructive, #en) .DialogButton.Primary {
+		background: var(--en-red);
+		color: var(--en-on-accent);
+	}
+	:is(.ModalPosition.Destructive, #en) .DialogButton.Primary:enabled:hover {
+		background: color-mix(in oklab, var(--en-red) 86%, white);
+	}
+
+	/* In a window of its own */
+	:is(.ModalDialogPopup:not(.MillenniumWindow_Settings, .MillenniumWindow_GameProperties), #en) .ModalPosition:not(:has(._2sssIwe0duyIrFvat2oXzH)) .ModalPosition_Content {
+		background: var(--en-solid);
+		box-shadow: var(--en-lit-rim);
+	}
+
+	:is(.MillenniumWindow_MainSteamWindow, #en) {
+		& :is(.ModalOverlayBackground, ._24YFXIVY7CC2quNzCN7015) /* OverlayModal */ {
+			background: #11111bb3;
+		}
+		& .ModalPosition:not(:has(._2sssIwe0duyIrFvat2oXzH)) .ModalPosition_Content,
+		& dialog._32QRvPPBL733SpNR9x0Gp3 /* ModalDialog */ > ._16sYNwqxz6giarbVaRUl7R {
+			overflow: hidden;
+			border: none;
+			border-radius: var(--en-r-xl);
+			background: var(--en-glass);
+			backdrop-filter: var(--en-glass-blur);
+			box-shadow: var(--en-glass-float), var(--en-lit-rim);
+		}
+	}
+
+	/* Notifications. Their holder has the ground: glass in the main window, solid in a window of its own, see Glass.css */
+	:is(body, #en) {
+		& .RtSv39ZoBOySnb8XQ5hJf /* NotificationsButton */ {
+			border-radius: 10px;
+		}
+		& ._1UgM1Pm8SbTWX7_2f-crGt /* NotificationsMenu */ {
+			border: none;
+			background: none;
+			box-shadow: none;
+			color: var(--en-ink);
+		}
+		& ._3zQLPuC3M-NPNa1tVda9Dz /* AllNotificationsTitle */ {
+			--en-font: var(--en-font-display);
+			font-size: 18px;
+			font-weight: 700;
+			letter-spacing: -.02em;
+			color: var(--en-ink);
+		}
+		& ._1oERP7bVictkby2hP4BBva._1oERP7bVictkby2hP4BBva /* AllNotificationsButton */ {
+			border-radius: 10px;
+			background: var(--en-film-strong);
+			box-shadow: none;
+			color: var(--en-ink);
+		}
+		& ._1UgM1Pm8SbTWX7_2f-crGt :is(._3zfQA8bEKpisPtsyT4SovP, ._1GcAugE5c4nbBUwrA4_xwS) /* NotificationMenuItem, StandardTemplateDesktop */ {
+			position: relative;
+			border: none;
+			border-radius: 12px;
+			background: transparent;
+			box-shadow: none;
+		}
+		& ._3sTMvhkGXqBzwhsP2-IA5P > div:has(._1nziGc41LlyGfDufK0iQos) /* the row that counts new items (PinnedBody) */ {
+			border-radius: 12px;
+			background: var(--en-film);
+			box-shadow: none;
+		}
+		& ._1UgM1Pm8SbTWX7_2f-crGt ._1GcAugE5c4nbBUwrA4_xwS:hover {
+			background: var(--en-hover);
+		}
+		& ._1UgM1Pm8SbTWX7_2f-crGt ._1GcAugE5c4nbBUwrA4_xwS._1YAQHDHv4hsPaauccvAFtn /* Unread */ {
+			padding-inline-end: 28px;
+		}
+		& ._1UgM1Pm8SbTWX7_2f-crGt ._1GcAugE5c4nbBUwrA4_xwS._1YAQHDHv4hsPaauccvAFtn::after {
+			content: "";
+			position: absolute;
+			inset: calc(50% - 4px) 10px auto auto;
+			width: 8px;
+			height: 8px;
+			border-radius: 50%;
+			background: var(--en-accent);
+		}
+	}
+
+	/* The text of a notification, in the menu and in a toast */
+	:is(._1GcAugE5c4nbBUwrA4_xwS, ._3ENh9LzRnZgfTyfxp_J2rr, #en) /* StandardTemplateDesktop, DesktopToastTemplate */ {
+		& ._18PwvOcpWfW3M8j2-bEPPJ /* Title */ {
+			color: var(--en-ink);
+		}
+		& :is(._3fUrGm-WHq3qxIpSqRZDgc, ._2yUEtF_eCucoxdu85zlOCp, ._26rvbcKFCQjLKx-pD7BhvY) /* Description, SubText, Timestamp */ {
+			color: var(--en-ink-muted);
+		}
+		& ._2zZKXEnYcEZsL5OGHzkKv2 /* Count */ {
+			background: var(--en-accent);
+			color: var(--en-on-accent);
+		}
+	}
+	:is(._1OOQPJx0nCNP9ME9toCmV7, #en) /* DesktopToastPopup */ {
+		background: var(--en-solid);
+		box-shadow: var(--en-lit-rim);
+	}
+	:is(._1OOQPJx0nCNP9ME9toCmV7, #en)::before {
+		background: var(--en-hover);
+	}
+	:is(._1OOQPJx0nCNP9ME9toCmV7, #en) ._3RkGkNRNheAkoRA3migph5 /* DesktopToastBackground */ {
+		display: none;
+	}
+}

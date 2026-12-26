@@ -3,7 +3,7 @@
    --en: on marks Steam's desktop windows, the other files ask for it: Big Picture and the overlay stay as they are */
 
 @container style(--nk-look: enhalation) {
-	:is(.MillenniumWindow_MainSteamWindow, .MillenniumWindow_FriendsList, .MillenniumWindow_FriendChatWindow, .MillenniumWindow_ContextMenu, .MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .ModalDialogPopup, .HoverPopup) > body {
+	:is(.MillenniumWindow_MainSteamWindow, .MillenniumWindow_FriendsList, .MillenniumWindow_FriendChatWindow, .MillenniumWindow_ContextMenu, .MillenniumWindow_Settings, .MillenniumWindow_GameProperties, .ModalDialogPopup, .HoverPopup, :has(._1OOQPJx0nCNP9ME9toCmV7)) > body {
 		--en: on;
 
 		/* Mocha */
