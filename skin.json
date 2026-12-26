@@ -7,7 +7,7 @@
   "RootColors": "Patches/Colors/root.css",
 
   "github": {
-    "owner": "dotFelixan",
+    "owner": "tyler-void",
     "repo_name": "NEVKO-UI"
   },
 
@@ -398,6 +398,26 @@
           "TargetCss": {
             "affects": ["^Steam$"],
             "src": "Main Design/Library/Hide Library Items/Both.css"
+          }
+        }
+      }
+    },
+
+    "Game Picker": {
+      "description": "Adds a Pick a game tab to the library home, with your games sorted by how long one sitting takes: quick rounds, one run, an evening or a long session",
+      "default": "yes",
+      "tab": "UI Personalization",
+      "section": "Library",
+      "values": {
+        "no": {},
+        "yes": {
+          "TargetCss": {
+            "affects": ["^Steam$"],
+            "src": "Main Design/Library/Game Picker/Game Picker.css"
+          },
+          "TargetJs": {
+            "affects": ["^Steam$"],
+            "src": "Main Design/Library/Game Picker/Game Picker.js"
           }
         }
       }
