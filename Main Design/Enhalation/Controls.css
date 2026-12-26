@@ -224,7 +224,7 @@
 	.rcp-toolbar .rcp-search:focus {
 		box-shadow: var(--en-focus), var(--en-bloom) !important;
 	}
-	:is(button, a, [tabindex], .Focusable, .DialogDropDown):focus-visible:not(input, textarea) {
+	:is(button, a, [tabindex], .Focusable, .DialogDropDown):focus-visible:not(input, textarea, .ReactVirtualized__Grid) {
 		outline: 2px solid var(--en-accent);
 		outline-offset: 2px;
 	}
