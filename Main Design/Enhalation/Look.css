@@ -1,0 +1,5 @@
+/* Setting "Look": Enhalation. Only this flag, the styles are at the end of Patches and ask for it:
+   Millennium loads the files of settings before the ones of Patches */
+:root {
+	--nk-look: enhalation;
+}

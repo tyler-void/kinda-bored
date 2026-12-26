@@ -19,6 +19,21 @@
   "tags": ["WIP", "Customizable", "Quality of Life", "Features", "Privacy", "Accents", "Redesign", "Minimal" ],
 
   "Conditions": {
+    "Look": {
+      "description": "Enhalation: soft clay and glass in Catppuccin Mocha, in your system's accent colour. NEVKO: the original look. Rounding Buttons, Rounding Messages, Main Background and the status colours only work in the NEVKO look",
+      "default": "Enhalation",
+      "tab": "UI Personalization",
+      "section": "Main",
+      "values": {
+        "NEVKO": {},
+        "Enhalation": {
+          "TargetCss": {
+            "affects": ["^.*$", ".*"],
+            "src": "Main Design/Enhalation/Look.css"
+          }
+        }
+      }
+    },
     "Badges for Contributors": {
       "description": "Shows badges next to the names of Boosty supporters and people who helped with the theme (bug reports, fixes, ideas). Only people who use NEVKO-UI see them",
       "default": "yes",
@@ -1174,6 +1189,10 @@
     {
       "MatchRegexString": "^.*$",
       "TargetJs": "Patches/Forced Disable & Remove Settings/Force Disable Settings.js"
+    },
+    {
+      "MatchRegexString": "^.*$|.*",
+      "TargetCss": "Main Design/Enhalation/Fonts.css"
     }
   ]
 }
