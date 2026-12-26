@@ -1,0 +1,330 @@
+/* Enhalation | Controls: film lies flat and holds things, clay rises and is pressed, glass floats (Glass.css)
+   !important only where upstream has one */
+
+@container style(--nk-look: enhalation) and style(--en: on) {
+	/* Clay, small: icon buttons and everything in the header (32px high, 8px apart: the big shadow would run into the neighbour) */
+	._2Szzh5sKyGgnLUR870zbDE, /* Button: notifications */
+	._5wILZhsLODVwGfcJ0hKmJ, /* AnnouncementsButton */
+	._3cykd-VfN_xBxf3Qxriccm ._3yD46y5pd3zOGR7CzKs0mC, /* account */
+	._3vCzSrrXZzZjVJFZNg9SGu ._2foCkpRXhqq0UGVE50BWqj, /* AddGameButton */
+	._3vCzSrrXZzZjVJFZNg9SGu ._1TdaAqMFadi0UTqilrkelR,
+	._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9, /* DownloadStatus */
+	.currentUserContainer .AvatarAndUser,
+	.friendRequestButton,
+	.friendListButton.addFriendButton,
+	.quickAccessFriends.emptyQuickAccess > .quickAccessFriendsMessageDismiss,
+	.quickAccessFriends .nk-qa-nav,
+	#nk-chat-more,
+	#nk-chat-call,
+	.chatWindow .inviteAnotherFriendButton,
+	.chatWindow .chatEntryActionsGroup .chatSubmitButton.chatSubmitButton,
+	[data-nk-entry-host] > .chatEntry .chatEntryActionsGroup .chatSubmitButton.chatSubmitButton,
+	.chatWindow .ChatMessageEntryVoice .VoiceToggle.VoiceToggle,
+	.chatWindow .ScrollToBottomButton.ScrollToBottomButton > span,
+	.multiChatDialog .chatTabSelector,
+	.multiChatDialog .nk-tab-nav,
+	.friendListHeaderContainer .activeVoiceControls .activeVoiceButtons button,
+	.rcp-toolbar .rcp-refresh,
+	._1ZS_xta5HMXzR8JgxDH6n7 ._2PF_m-I5yte3WnQhpcz8RC, /* MenuHeader: the game list's filter */
+	._2CEKFex6JMsAse2lqMMjUp ._30KGSfPjPskFlnrSxBfkiK /* CollectionButton */ {
+		background: var(--en-clay);
+		box-shadow: var(--en-clay-sm);
+		transition: box-shadow .28s var(--en-out), color .2s var(--en-out), scale .28s var(--en-out);
+	}
+	/* The two above that upstream paints with !important */
+	.quickAccessFriends.emptyQuickAccess > .quickAccessFriendsMessageDismiss {
+		background: var(--en-clay) !important;
+	}
+	/* The clusters behind the header's buttons are ground: they only cut the shadows off */
+	._3vCzSrrXZzZjVJFZNg9SGu, /* BottomBar */
+	._39oUCO1OuizVPwcnnv88no ._1-9sir4j_KQiMqdkZjQN0u /* TitleBarControls */ {
+		background: transparent !important;
+		overflow: visible;
+	}
+	._3mGEzzp18imtSzGPkduedi /* NotificationButtonContainer */ {
+		overflow: visible;
+	}
+	._1ZS_xta5HMXzR8JgxDH6n7 ._2PF_m-I5yte3WnQhpcz8RC,
+	._2CEKFex6JMsAse2lqMMjUp ._30KGSfPjPskFlnrSxBfkiK {
+		border-radius: var(--en-r-sm);
+		color: var(--en-ink-soft);
+	}
+
+	/* Clay: Steam's shared button */
+	.DialogButton._DialogLayout._DialogLayout:not(.Primary, .GreenPlay, ._3Cdin80d-hVsakHUZboheb) {
+		background: var(--en-clay);
+		box-shadow: var(--en-clay-raised);
+		border-radius: 10px;
+		color: var(--en-ink);
+		transition: box-shadow .28s var(--en-out), color .2s var(--en-out), scale .28s var(--en-out);
+	}
+	.DialogButton._DialogLayout._DialogLayout:not(.Primary, .GreenPlay, ._3Cdin80d-hVsakHUZboheb):enabled:hover {
+		box-shadow: var(--en-clay-lift);
+	}
+	/* Flat accent: the main action */
+	.DialogButton._DialogLayout._DialogLayout.Primary {
+		background: var(--en-accent);
+		border-radius: 10px;
+		color: var(--en-on-accent);
+		transition: background .2s var(--en-out), scale .28s var(--en-out);
+	}
+	.DialogButton._DialogLayout._DialogLayout.Primary:enabled:hover {
+		background: var(--en-halo-1);
+		color: var(--en-on-accent);
+	}
+	/* Quiet: "view all" links that Steam also makes with DialogButton */
+	._3Cdin80d-hVsakHUZboheb._DialogLayout._DialogLayout /* AppDetailsButton */ {
+		background: transparent;
+		border-radius: var(--en-r-sm);
+		color: var(--en-accent-ink);
+	}
+	._3Cdin80d-hVsakHUZboheb._DialogLayout._DialogLayout:hover {
+		background: var(--en-hover);
+	}
+
+	/* Dropdown trigger */
+	.DialogDropDown._DialogInputContainer._DialogInputContainer {
+		background: var(--en-clay);
+		box-shadow: var(--en-clay-raised);
+		border: none;
+		border-radius: 10px;
+		color: var(--en-ink);
+		transition: box-shadow .28s var(--en-out), scale .28s var(--en-out);
+	}
+	.DialogDropDown._DialogInputContainer._DialogInputContainer:hover {
+		box-shadow: var(--en-clay-lift);
+		color: var(--en-ink);
+	}
+	.DialogDropDown .DialogDropDown_Arrow svg {
+		fill: var(--en-ink-muted);
+	}
+
+	/* Hover lifts, pressing sinks */
+	:is(._2Szzh5sKyGgnLUR870zbDE, ._5wILZhsLODVwGfcJ0hKmJ, ._3yD46y5pd3zOGR7CzKs0mC, ._2foCkpRXhqq0UGVE50BWqj, ._2EQ7ghgqIdjKv9jsQC0Zq9, .AvatarAndUser, .friendRequestButton, .addFriendButton, #nk-chat-more, #nk-chat-call, .inviteAnotherFriendButton, .chatSubmitButton, ._2PF_m-I5yte3WnQhpcz8RC, ._30KGSfPjPskFlnrSxBfkiK):hover {
+		color: var(--en-ink);
+	}
+	:is(._2Szzh5sKyGgnLUR870zbDE, ._5wILZhsLODVwGfcJ0hKmJ, ._3cykd-VfN_xBxf3Qxriccm ._3yD46y5pd3zOGR7CzKs0mC, ._3vCzSrrXZzZjVJFZNg9SGu ._2foCkpRXhqq0UGVE50BWqj, ._3vCzSrrXZzZjVJFZNg9SGu ._2EQ7ghgqIdjKv9jsQC0Zq9, .currentUserContainer .AvatarAndUser, .friendRequestButton, .addFriendButton, #nk-chat-more, #nk-chat-call, .chatWindow .inviteAnotherFriendButton, .chatWindow .chatEntry .chatEntryActionsGroup .chatSubmitButton.chatSubmitButton, ._1ZS_xta5HMXzR8JgxDH6n7 ._2PF_m-I5yte3WnQhpcz8RC, ._2CEKFex6JMsAse2lqMMjUp ._30KGSfPjPskFlnrSxBfkiK, .DialogButton._DialogLayout._DialogLayout:not(.Primary, .GreenPlay, ._3Cdin80d-hVsakHUZboheb):enabled):active,
+	#nk-chat-more.nk-open,
+	.DialogDropDown._DialogInputContainer._DialogInputContainer:is(:active, .Active, [aria-expanded="true"]) {
+		background: var(--en-clay);
+		box-shadow: var(--en-clay-pressed);
+		transition-duration: .09s;
+	}
+	/* Disabled: flat */
+	.DialogButton._DialogLayout._DialogLayout._DialogLayout:is(:disabled, .Disabled, .disabled),
+	.DialogDropDown._DialogInputContainer._DialogInputContainer:is(.Disabled, .disabled),
+	.chatWindow .ChatMessageEntryVoice .VoiceToggle.VoiceToggle.Disabled,
+	#nk-chat-call.Disabled,
+	.quickAccessFriends .nk-qa-nav:disabled {
+		background: var(--button-background-disabled);
+		box-shadow: none;
+		color: var(--en-ink-muted);
+	}
+
+	/* Tab groups: text on the page, the chosen one is a clay pebble with an accent underline */
+	._7AlhCx3XGzBeIrQaCneUD /* SuperNavMenu: Library, Store, Community */ {
+		background: transparent;
+	}
+	._7AlhCx3XGzBeIrQaCneUD:hover {
+		background: var(--en-hover);
+	}
+	._7AlhCx3XGzBeIrQaCneUD._1gqEjB5QsKT_NftD1dEsdZ, /* Selected */
+	._7AlhCx3XGzBeIrQaCneUD._1gqEjB5QsKT_NftD1dEsdZ:hover {
+		background: linear-gradient(var(--en-accent), var(--en-accent)) 50% calc(100% - 3px) / 22px 2px no-repeat, var(--en-clay) !important;
+		box-shadow: var(--en-clay-raised);
+	}
+	._7AlhCx3XGzBeIrQaCneUD._1gqEjB5QsKT_NftD1dEsdZ:not(._2cO0HdvLEGAdhosLekWsmo) ._19axKcqYRuaJ8vdYKYmtTQ {
+		color: var(--en-ink);
+		text-shadow: none;
+	}
+	.socialTabContainer > .friendTab:not(#recent-chats-tab-host, #nk-chats-tab) > .tabLabel,
+	.socialTabContainer > #recent-chats-tab-host,
+	.socialTabContainer > #nk-chats-tab {
+		background: transparent !important;
+	}
+	.socialTabContainer > .friendTab:not(#recent-chats-tab-host, #nk-chats-tab) > .tabLabel:hover,
+	.socialTabContainer > #recent-chats-tab-host:hover,
+	.socialTabContainer > #nk-chats-tab:hover {
+		background: var(--en-hover) !important;
+	}
+	.socialTabContainer > .friendTab.activeTab:not(#recent-chats-tab-host, #nk-chats-tab) > .tabLabel,
+	.socialTabContainer > #recent-chats-tab-host.activeTab {
+		background: linear-gradient(var(--en-accent), var(--en-accent)) 50% calc(100% - 3px) / 22px 2px no-repeat, var(--en-clay) !important;
+		box-shadow: var(--en-clay-raised) !important;
+		color: var(--en-ink) !important;
+	}
+	/* The chats tab is a placeholder until the plugin's own tab is there: dimming takes its text under 4.5:1 */
+	.socialTabContainer > #nk-chats-tab.nk-chats-tab.nk-chats-tab,
+	.socialTabContainer > #nk-chats-tab {
+		opacity: .85 !important;
+	}
+	.multiChatDialog .ChatTab {
+		background: transparent;
+	}
+	.multiChatDialog .ChatTab:hover {
+		background: var(--en-hover);
+	}
+	.multiChatDialog .ChatTab.Active {
+		background: linear-gradient(var(--en-accent), var(--en-accent)) 50% calc(100% - 3px) / 22px 2px no-repeat, var(--en-clay);
+		box-shadow: var(--en-clay-sm);
+	}
+
+	/* Fields: one coat of film with a faint grain, no line anywhere */
+	.socialTabContainer .TabSearchButton,
+	._20QAC4WMXm8qFE8waUT5oo, /* the game list's search */
+	.chatWindow .chatEntry .chatEntryControls.chatEntryControls,
+	[data-nk-entry-host] > .chatEntry .chatEntryControls.chatEntryControls,
+	._3x31AgESSlUqX3D4MTHv2m ._1JlC29Ic6L-QvL-39X_d-X.Focusable, /* PostTextEntryArea: say something about this game */
+	._DialogInputContainer._DialogInputContainer:not(.DialogDropDown, .DialogToggleField, ._30wJO3MC4x-I1OWpy1TAeE, .DialogSlider_Container),
+	input.DialogInput.DialogTextInputBase:not(._20QAC4WMXm8qFE8waUT5oo *, ._DialogInputContainer *) {
+		background: url("Grain.png"), var(--en-film);
+		border: none;
+		box-shadow: none;
+		color: var(--en-ink);
+		transition: box-shadow .28s var(--en-out);
+	}
+	.rcp-toolbar .rcp-search {
+		background: url("Grain.png"), var(--en-film) !important;
+	}
+	/* Over the messages the message field needs the ground under its film */
+	[data-nk-entry-host] > .chatEntry .chatEntryControls.chatEntryControls {
+		background: url("Grain.png"), linear-gradient(var(--en-film), var(--en-film)), var(--en-ground);
+	}
+	._20QAC4WMXm8qFE8waUT5oo,
+	._20QAC4WMXm8qFE8waUT5oo ._12vo5L1hsNGdao6_ssuirS,
+	._3x31AgESSlUqX3D4MTHv2m ._1JlC29Ic6L-QvL-39X_d-X.Focusable,
+	._DialogInputContainer._DialogInputContainer,
+	input.DialogInput.DialogTextInputBase {
+		border-radius: 10px;
+	}
+	/* The bare inputs in those fields */
+	._20QAC4WMXm8qFE8waUT5oo ._12vo5L1hsNGdao6_ssuirS .DialogTextInputBase.DialogTextInputBase,
+	._20QAC4WMXm8qFE8waUT5oo ._12vo5L1hsNGdao6_ssuirS .DialogTextInputBase.DialogTextInputBase:hover {
+		background-color: transparent;
+		border: none;
+		box-shadow: none;
+		color: var(--en-ink);
+	}
+	.DialogInputPlaceholder.DialogInputPlaceholder::placeholder,
+	textarea::placeholder {
+		color: var(--en-ink-muted);
+		font-style: normal;
+	}
+	/* Focus: ring and bloom */
+	.socialTabContainer .TabSearchButton:focus-within,
+	._20QAC4WMXm8qFE8waUT5oo:focus-within,
+	.chatWindow .chatEntry .chatEntryControls.chatEntryControls:focus-within,
+	[data-nk-entry-host] > .chatEntry .chatEntryControls.chatEntryControls:focus-within,
+	._3x31AgESSlUqX3D4MTHv2m ._1JlC29Ic6L-QvL-39X_d-X.Focusable:focus,
+	._DialogInputContainer._DialogInputContainer:not(.DialogDropDown, .DialogToggleField, ._30wJO3MC4x-I1OWpy1TAeE, .DialogSlider_Container):focus-within,
+	input.DialogInput.DialogTextInputBase:not(._20QAC4WMXm8qFE8waUT5oo *, ._DialogInputContainer *):focus {
+		box-shadow: var(--en-focus), var(--en-bloom);
+		outline: none;
+	}
+	.rcp-toolbar .rcp-search:focus {
+		box-shadow: var(--en-focus), var(--en-bloom) !important;
+	}
+	:is(button, a, [tabindex], .Focusable, .DialogDropDown):focus-visible:not(input, textarea) {
+		outline: 2px solid var(--en-accent);
+		outline-offset: 2px;
+	}
+
+	/* Switches */
+	._2bl0iQ9xigbq4Zd1NI6NZl /* ToggleRail */ {
+		background: var(--en-film-strong);
+	}
+	._2bl0iQ9xigbq4Zd1NI6NZl::before {
+		opacity: 0;
+		transform: none !important; /* Steam slides it in from the side and leaves an edge */
+		transition: opacity .2s var(--en-out);
+	}
+	._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS:not(.aIeh3X5T2M074RLW1qn6_) ._2bl0iQ9xigbq4Zd1NI6NZl::before /* On */ {
+		opacity: 1;
+	}
+	._9Ql-oVe_j8E-vsDdyVdWo ._1PQppcgkuXQAiFPar9AGi- /* ToggleSwitch */ {
+		scale: .73;
+		background: var(--en-thumb);
+		box-shadow: none;
+		transition: transform .42s var(--en-spring), background .2s var(--en-out);
+	}
+	._9Ql-oVe_j8E-vsDdyVdWo.yLrDAetGoWx0GYqA6ShfS ._1PQppcgkuXQAiFPar9AGi- {
+		background: var(--en-on-accent);
+	}
+	._9Ql-oVe_j8E-vsDdyVdWo:not(.aIeh3X5T2M074RLW1qn6_):hover {
+		box-shadow: 0 0 0 4px var(--en-hover);
+	}
+	._9Ql-oVe_j8E-vsDdyVdWo.aIeh3X5T2M074RLW1qn6_ /* Disabled */ {
+		opacity: .5;
+	}
+	._9Ql-oVe_j8E-vsDdyVdWo.aIeh3X5T2M074RLW1qn6_ ._2bl0iQ9xigbq4Zd1NI6NZl {
+		background: var(--en-film-strong);
+	}
+	/* The older on / off pair: a tab group */
+	.DialogToggleField_Control {
+		background: transparent;
+		border-radius: 10px;
+		color: var(--en-ink-muted);
+		overflow: visible;
+	}
+	.DialogToggleField_Option.DialogToggleField_Option {
+		border-radius: 10px;
+		text-transform: none;
+	}
+	.DialogToggleField_Option.DialogToggleField_Option:hover:not(.Active) {
+		background: var(--en-hover);
+		color: var(--en-ink);
+	}
+	.DialogToggleField_Option.DialogToggleField_Option.Active {
+		background: linear-gradient(var(--en-accent), var(--en-accent)) 50% calc(100% - 3px) / 22px 2px no-repeat, var(--en-clay);
+		box-shadow: var(--en-clay-sm);
+		color: var(--en-ink);
+	}
+
+	/* Radios and checkboxes: a film with a ring, chosen is a flat accent with a dark mark */
+	.DialogCheckbox.DialogCheckbox {
+		box-sizing: border-box;
+		width: 22px;
+		height: 22px;
+		border: 1.5px solid var(--en-line-strong);
+		border-radius: 6px;
+		background: var(--en-film);
+		box-shadow: none;
+	}
+	.DialogCheckbox.DialogCheckbox:is(.Active, .Checked, .checked),
+	:is(.Active, .Checked, .checked) > .DialogCheckbox.DialogCheckbox {
+		border-color: var(--en-accent);
+		background: var(--en-accent);
+	}
+	.DialogCheckbox.DialogCheckbox svg path {
+		stroke: var(--en-on-accent);
+	}
+	.DialogRadio.DialogRadio,
+	.DialogRadio.DialogRadio > .DialogRadio_Circle {
+		border-radius: 50%;
+	}
+
+	/* Sliders and progress troughs */
+	.DialogSlider_Slider.DialogSlider_Slider {
+		border: none;
+		border-radius: 5px;
+		background: var(--en-film-strong);
+		box-shadow: none;
+	}
+	.DialogSlider_Slider .DialogSlider_Value.DialogSlider_Value {
+		border-radius: 5px;
+		background: var(--en-accent);
+	}
+	.DialogSlider_Slider .DialogSlider_Grabber.DialogSlider_Grabber {
+		top: 50%;
+		bottom: auto;
+		width: 18px;
+		height: 18px;
+		margin-block-start: -9px;
+		margin-inline-start: -9px;
+		background: var(--en-clay);
+		box-shadow: var(--en-clay-sm);
+	}
+	.DialogSlider_Slider .DialogSlider_Grabber.DialogSlider_Grabber:active {
+		box-shadow: var(--en-clay-pressed);
+	}
+}
