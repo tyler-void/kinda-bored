@@ -1,3 +1,7 @@
+Fork of [NEVKO-UI](https://github.com/dotFelixan/NEVKO-UI) by [dotFelixan](https://github.com/dotFelixan)
+
+This fork adds a **Pick a game** tab to the library home. Choose how long you have, and a genre or energy if you like, and it deals three cards: a game to keep playing, one you installed but never started, and a wild card. How long a sitting takes is guessed from Steam's store tags, or read from `Cache/picker.json` if you have one.
+
 <p align="center">
   <a href="https://github.com/dotFelixan/NEVKO-UI/">
     <img src="https://github.com/dotFelixan/NEVKO-UI/blob/main/github/logo/newnevkologo.png?raw=true" alt="NEVKO-UI logo" width="140">
